@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness District — Cult Midnight UI | Raj Nagar Extension, Ghaziabad</title>
+  <meta
+    name="description"
+    content="Fitness District in Raj Nagar Extension, Ghaziabad — 5,000 sq. ft. 24/7 performance floor, separate gender-specific steam & hot/cold shower suites, and complimentary coffee bar."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --surface-nav: #15171c;
+      --surface-hero: #080b11;
+      --surface-navy: #090c26;
+      --surface-service: #2b2941;
+      --surface-faq: #15171c;
+      --surface-footer: #05070a;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-dashed: rgba(255, 255, 255, 0.2);
+      --ink-white: #ffffff;
+      --ink-muted: rgba(255, 255, 255, 0.6);
+      --ink-soft: rgba(255, 255, 255, 0.76);
+      --cta-text-grad: linear-gradient(135deg, #ffdb17 -79.01%, #ff3278 103.85%);
+      --elite-grad: linear-gradient(317deg, #ffc748 -5.56%, #ffd579 36.99%, #ffd783 49.2%, #aa7620 125.36%);
+      --pro-grad: linear-gradient(281deg, #6e6d85 -26.5%, #ffffff 38.45%, #bebec2 78.69%, #4a4b5c 109.05%);
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+      --font-serif: "DM Serif Text", Georgia, serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --max-w: 1440px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface-hero);
+      color: var(--ink-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(100%, var(--max-w));
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 2.8vw, 2.5rem);
+    }
+
+    /* ============ STICKY NAVBAR (75px) ============ */
+    .cult-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 75px;
+      background: var(--surface-nav);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-transform: lowercase;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03125rem;
+    }
+
+    .nav-item {
+      position: relative;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      padding: 0.35rem 0;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.03125rem;
+    }
+
+    .nav-item.is-active,
+    .nav-item:hover {
+      color: var(--ink-white);
+    }
+
+    .dropdown-wrap {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 230px;
+      background: #1b1e28;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 0.5rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      display: grid;
+      gap: 0.25rem;
+      z-index: 80;
+    }
+
+    .dropdown-menu[hidden] {
+      display: none;
+    }
+
+    .dropdown-menu a {
+      padding: 0.65rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .tier-dot {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: var(--elite-grad);
+      color: #14120c;
+    }
+
+    .tier-dot.pro {
+      background: var(--pro-grad);
+      color: #11131a;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.65rem, 1.5vw, 1.35rem);
+      flex-shrink: 0;
+    }
+
+    .city-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 0.4rem;
+      max-width: 11rem;
+    }
+
+    .city-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .avatar-btn {
+      position: relative;
+      width: 35px;
+      height: 35px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      transition: background-color 150ms ease;
+    }
+
+    .avatar-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .avatar-star {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: #1a1a1e;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: #fff;
+    }
+
+    .mobile-drawer {
+      background: #15171c;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1rem clamp(1rem, 2.8vw, 2.5rem) 1.35rem;
+    }
+
+    .mobile-drawer[hidden] {
+      display: none;
+    }
+
+    .mobile-drawer-nav {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .mobile-drawer-nav a {
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ============ HERO INTERACTIVE STORY CANVAS ============ */
+    .hero-stage {
+      position: relative;
+      height: clamp(540px, calc(100vh - 75px), 860px);
+      min-height: 520px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(109, 40, 217, 0.14), transparent 48%),
+        radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.14), transparent 46%),
+        linear-gradient(180deg, #0f1720 0%, #05070b 75%, #030405 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.76) contrast(1.06);
+      transform: scale(1.02);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 58%, rgba(5, 7, 11, 0.35), rgba(5, 7, 11, 0.72) 75%),
+        linear-gradient(180deg, rgba(8, 11, 17, 0.25) 0%, rgba(8, 11, 17, 0.15) 45%, rgba(9, 12, 38, 0.96) 100%);
+    }
+
+    .hero-map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding-inline: 1.5rem;
+      padding-bottom: 3.75rem;
+      max-width: 840px;
+      margin-top: 1.5rem;
+    }
+
+    .hero-slide[data-slide="0"] .hero-center {
+      margin-top: clamp(3.25rem, 8vh, 6.25rem);
+    }
+
+    .hero-kicker {
+      font-size: clamp(1.05rem, 2vw, 1.5rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.01em;
+      margin: 0 0 0.35rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-kicker.is-caps {
+      font-size: 0.85rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin: 0;
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-sub {
+      margin: 0.95rem auto 0;
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 54ch;
+    }
+
+    .hero-cta-wrap {
+      margin-top: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    /* White pill CTA with yellow-to-pink coral text gradient (Cult signature) */
+    .btn-cult-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 12.25rem;
+      height: 46px;
+      padding: 0 1.65rem;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn-cult-white:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-cult-white span {
+      background: var(--cta-text-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 0.875rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-story-bar {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(11, 14, 24, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.38rem;
+      border-radius: 999px;
+    }
+
+    .story-pill {
+      background: transparent;
+      border: 0;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .story-pill:hover {
+      color: #fff;
+    }
+
+    .story-pill.is-active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    /* ============ MIDNIGHT NAVY BACKDROP (Sections C, D, E, F) ============ */
+    .navy-backdrop {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(45, 58, 140, 0.24), transparent 40%),
+        radial-gradient(circle at 86% 45%, rgba(92, 45, 145, 0.16), transparent 42%),
+        var(--surface-navy);
+    }
+
+    /* ============ COMMUNITY SECTION ============ */
+    .community-sec {
+      padding-top: clamp(2.5rem, 5vw, 4rem);
+      padding-bottom: 2.5rem;
+    }
+
+    .community-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin: 0 0 1.875rem;
+      color: #ffffff;
+    }
+
+    .community-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .comm-card {
+      position: relative;
+      height: 440px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .comm-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms ease;
+    }
+
+    .comm-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .comm-scrim {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 108px;
+      padding: 1.25rem 1rem 1rem;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(180deg, rgba(6, 8, 22, 0) 0%, rgba(6, 8, 22, 0.88) 72%, rgba(6, 8, 22, 0.96) 100%);
+      backdrop-filter: blur(3px);
+    }
+
+    .comm-caption {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+
+    /* ============ CULTPASS TIER COMPARISON ============ */
+    .pass-sec {
+      padding-block: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .sec-head-left h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.5vw, 1.875rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03125rem;
+    }
+
+    .sec-head-left p {
+      margin: 0.25rem 0 0;
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+    }
+
+    .pass-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.875rem;
+    }
+
+    .pass-card {
+      position: relative;
+      min-height: 16.375rem;
+      border-radius: 12px;
+      padding: 1.5rem 1.6875rem;
+      background: linear-gradient(180deg, rgba(12, 12, 16, 0.86) 0%, rgba(6, 6, 10, 0.78) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .pass-card.is-elite::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -40px;
+      width: 240px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 199, 72, 0.32), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pass-card.is-pro::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -40px;
+      width: 240px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pass-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .pass-brand {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 0.35rem;
+    }
+
+    .pass-tier-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tier-badge-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tier-badge-circle.elite {
+      background: var(--elite-grad);
+      color: #14120c;
+    }
+
+    .tier-badge-circle.pro {
+      background: var(--pro-grad);
+      color: #11131a;
+    }
+
+    .tier-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .tier-name.elite {
+      background-image: var(--elite-grad);
+    }
+
+    .tier-name.pro {
+      background-image: var(--pro-grad);
+    }
+
+    .pass-watermark {
+      opacity: 0.22;
+      flex-shrink: 0;
+    }
+
+    .pass-desc {
+      position: relative;
+      z-index: 2;
+      margin: 1rem 0 0;
+      font-size: 1rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 38ch;
+    }
+
+    .pass-desc strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .pass-divider {
+      position: relative;
+      z-index: 2;
+      border: 0;
+      border-top: 1px dashed var(--border-dashed);
+      margin: 1.35rem 0 1.1rem;
+    }
+
+    .pass-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .price-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .price-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* ============ MORE SERVICES GRID ============ */
+    .services-sec {
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .services-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.6vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .services-header p {
+      margin: 0.25rem 0 0;
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+    }
+
+    .services-grid-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .services-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: calc(66.666% + 0.42rem);
+      margin: 1.25rem auto 0;
+    }
+
+    .service-card {
+      background: var(--surface-service);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .service-media {
+      position: relative;
+      aspect-ratio: 413 / 300;
+      overflow: hidden;
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 28, 0) 20%, rgba(43, 41, 65, 0.88) 80%, #2b2941 100%);
+    }
+
+    .service-body {
+      padding: 0 1.5rem 1.5rem;
+      margin-top: -2.6rem;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .service-body h3 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.75rem, 2.5vw, 2.1875rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .service-sub {
+      margin: 0 0 1.1rem;
+      font-size: 1rem;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .service-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .service-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      line-height: 1.35;
+    }
+
+    .service-bullets svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #ffffff;
+    }
+
+    .btn-service-more {
+      margin-top: auto;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background-color 160ms ease;
+    }
+
+    .btn-service-more:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ============ APP / BIOMETRIC PASS PROMO BANNER ============ */
+    .promo-sec {
+      padding-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .promo-banner {
+      max-width: 1280px;
+      margin-inline: auto;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 75% 40%, rgba(92, 108, 255, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(255, 50, 120, 0.12), transparent 45%),
+        linear-gradient(125deg, #1d2038 0%, #17192d 60%, #121426 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.5rem, 4vw, 3.5rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+      overflow: hidden;
+    }
+
+    .promo-copy h2 {
+      margin: 0 0 1.65rem;
+      font-size: clamp(1.85rem, 3.4vw, 2.625rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.04em;
+      max-width: 16ch;
+    }
+
+    .btn-promo-wide {
+      min-width: min(100%, 20rem);
+    }
+
+    .promo-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .phones-cluster {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.65rem;
+      position: relative;
+    }
+
+    .phone-mock {
+      width: 112px;
+      height: 184px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #1b1f34, #0d0f1b);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      padding: 0.75rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .phone-mock.side {
+      height: 158px;
+      width: 96px;
+      opacity: 0.85;
+      transform: translateY(10px);
+    }
+
+    .phone-mock.center {
+      width: 132px;
+      height: 205px;
+      z-index: 2;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: linear-gradient(180deg, #121629 0%, #090c17 100%);
+    }
+
+    .qr-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .phone-cap {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+    }
+
+    .laurel-badge {
+      position: relative;
+      z-index: 4;
+      margin-top: -1.75rem;
+      background: rgba(34, 38, 62, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 0.75rem 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .laurel-stat {
+      text-align: center;
+    }
+
+    .laurel-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .laurel-stat span {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .laurel-div {
+      width: 1px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ============ FAQS ACCORDION (#15171C) ============ */
+    .faq-sec {
+      background: var(--surface-faq);
+      padding-block: clamp(3rem, 5vw, 4.25rem);
+    }
+
+    .faq-inner {
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .faq-inner h2 {
+      margin: 0 0 1.5rem;
+      font-size: 1.875rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 1.25rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .faq-icon {
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+
+    .faq-panel {
+      padding-bottom: 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 74ch;
+    }
+
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* ============ FOOTER (#05070A + TEAL/PURPLE AMBIENT GLOW) ============ */
+    .cult-footer {
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 85%, rgba(23, 54, 48, 0.48), transparent 46%),
+        radial-gradient(circle at 86% 14%, rgba(33, 12, 55, 0.52), transparent 45%),
+        linear-gradient(90deg, #08090d 0%, #050910 48%, #05020d 100%);
+      padding-block: clamp(3rem, 5vw, 4.25rem);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2.75rem;
+    }
+
+    .footer-col {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .footer-col a {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      transition: color 150ms ease;
+    }
+
+    .footer-col a:hover {
+      color: #ffd579;
+    }
+
+    .footer-bottom {
+      margin-top: 3.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #05070a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      transition: transform 150ms ease;
+    }
+
+    .social-dot:hover {
+      transform: translateY(-2px);
+    }
+
+    .store-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .store-pill strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    /* ============ TRIAL MODAL ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 7, 14, 0.78);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: min(100%, 440px);
+      background: #151824;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-top h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 0;
+      color: #fff;
+      font-size: 1.15rem;
+    }
+
+    .modal-form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: #0d1018;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .modal-success {
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(255, 213, 121, 0.12);
+      border: 1px solid rgba(255, 213, 121, 0.35);
+      color: #ffe3a3;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .modal-success[hidden],
+    .modal-form[hidden] {
+      display: none;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1080px) {
+      .community-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .comm-card {
+        height: 340px;
+      }
+      .services-grid-bottom {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-center,
+      .city-btn {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .pass-grid,
+      .services-grid-top,
+      .services-grid-bottom,
+      .promo-banner,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .community-strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 0.5rem;
+      }
+      .comm-card {
+        flex: 0 0 clamp(220px, 44%, 300px);
+        scroll-snap-align: start;
+        height: 360px;
+      }
+      .hero-story-bar {
+        max-width: calc(100% - 1.5rem);
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .comm-card {
+        flex: 0 0 74%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- A. STICKY NAVBAR -->
+  <header class="cult-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-link" aria-label="Fitness District Home">
+        <!-- Starburst geometric emblem echoing Cult mark -->
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="11" r="2.6" fill="#FFFFFF" />
+          <path d="M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M11 22C12.2 18.2 14 16.5 16 16.5C18 16.5 19.8 18.2 21 22" stroke="#FF5E7E" stroke-width="2.3" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">district</span>
+      </a>
+
+      <nav class="nav-center" aria-label="Primary Navigation">
+        <a href="#top" class="nav-item is-active">HOME</a>
+
+        <div class="dropdown-wrap">
+          <button class="nav-item" type="button" data-dropdown-btn aria-expanded="false">
+            MEMBERSHIPS
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="dropdown-menu" hidden data-dropdown-menu>
+            <a href="#passes">District Pass ELITE <span class="tier-dot">24/7 + COACH</span></a>
+            <a href="#passes">District Pass PRO <span class="tier-dot pro">24/7 FLOOR</span></a>
+            <a href="#services">Recovery &amp; Amenities</a>
+          </div>
+        </div>
+
+        <a href="#services" class="nav-item">5,000 SQ. FT. CLUB</a>
+        <a href="#community" class="nav-item">AMENITIES</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="city-btn" type="button" data-open-trial="3-Day Free Pass">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="city-label">RAJ NAGAR EXT.</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <button class="avatar-btn" type="button" aria-label="Book 3-Day Free Pass" data-open-trial="3-Day Free Pass">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="avatar-star" aria-hidden="true">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFD579">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+        </button>
+
+        <button class="mobile-toggle" type="button" aria-label="Toggle Menu" data-mobile-btn>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" hidden data-mobile-drawer>
+    <nav class="mobile-drawer-nav">
+      <a href="#top" data-mobile-close>Home</a>
+      <a href="#community" data-mobile-close>Community &amp; Amenities</a>
+      <a href="#passes" data-mobile-close>District Pass ELITE &amp; PRO</a>
+      <a href="#services" data-mobile-close>5,000 Sq. Ft. Zones</a>
+      <a href="#faqs" data-mobile-close>FAQs</a>
+    </nav>
+  </div>
+
+  <!-- B. INTERACTIVE HERO STORY STAGE -->
+  <section class="hero-stage" id="top">
+    <!-- Slide 1: Isometric City Map & DISTRICT PASS (Matches Cultpass Hero Map) -->
+    <div class="hero-slide is-active" data-slide="0">
+      <svg class="hero-map-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="pinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F6B89E" />
+            <stop offset="45%" stop-color="#B98BFF" />
+            <stop offset="100%" stop-color="#5CF1FF" />
+          </linearGradient>
+          <radialGradient id="mapGlow" cx="50%" cy="50%" r="52%">
+            <stop offset="0%" stop-color="rgba(85, 110, 220, 0.25)" />
+            <stop offset="65%" stop-color="rgba(16, 22, 46, 0.2)" />
+            <stop offset="100%" stop-color="rgba(5, 7, 11, 0.96)" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="820" fill="#070A14" />
+        <!-- Isometric Perspective Street Grid -->
+        <g stroke="rgba(128, 146, 200, 0.18)" stroke-width="3" fill="none">
+          <path d="M-100 180 L1540 520" />
+          <path d="M-100 320 L1540 680" />
+          <path d="M-100 470 L1540 840" />
+          <path d="M120 -40 L480 860" />
+          <path d="M410 -40 L780 860" />
+          <path d="M720 -40 L1060 860" />
+          <path d="M1020 -40 L1320 860" />
+          <path d="M1260 -40 L1560 760" />
+          <path d="M0 640 L1440 150" stroke-width="5" stroke="rgba(148, 168, 224, 0.22)" />
+          <path d="M220 820 L920 -30" stroke-width="4" />
+          <circle cx="1160" cy="480" r="54" stroke="rgba(148, 168, 224, 0.24)" stroke-width="4" />
+        </g>
+        <rect width="1440" height="820" fill="url(#mapGlow)" />
+        <!-- Surrounding Iridescent Map Pins -->
+        <g fill="url(#pinGrad)" opacity="0.88">
+          <path d="M265 180 C248 180 236 193 236 209 C236 230 265 256 265 256 C265 256 294 230 294 209 C294 193 282 180 265 180 Z" />
+          <circle cx="265" cy="208" r="10" fill="#0A0E1B" />
+          <path d="M400 225 C380 225 365 240 365 259 C365 284 400 315 400 315 C400 315 435 284 435 259 C435 240 420 225 400 225 Z" />
+          <circle cx="400" cy="258" r="12" fill="#0A0E1B" />
+          <path d="M1110 215 C1091 215 1076 230 1076 248 C1076 272 1110 302 1110 302 C1110 302 1144 272 1144 248 C1144 230 1129 215 1110 215 Z" />
+          <circle cx="1110" cy="247" r="11" fill="#0A0E1B" />
+          <path d="M930 305 C906 305 888 324 888 347 C888 377 930 414 930 414 C930 414 972 377 972 347 C972 324 954 305 930 305 Z" />
+          <circle cx="930" cy="346" r="14" fill="#0A0E1B" />
+          <path d="M210 495 C192 495 178 509 178 527 C178 550 210 578 210 578 C210 578 242 550 242 527 C242 509 228 495 210 495 Z" />
+          <circle cx="210" cy="526" r="10" fill="#0A0E1B" />
+          <path d="M1195 510 C1176 510 1161 525 1161 544 C1161 568 1195 598 1195 598 C1195 598 1229 568 1229 544 C1229 525 1214 510 1195 510 Z" />
+          <circle cx="1195" cy="543" r="11" fill="#0A0E1B" />
+        </g>
+        <!-- Central Hero Pin -->
+        <g transform="translate(720, 215)">
+          <path d="M0 -84 C-46 -84 -80 -48 -80 -4 C-80 54 0 118 0 118 C0 118 80 54 80 -4 C80 -48 46 -84 0 -84 Z" fill="url(#pinGrad)" />
+          <circle cx="0" cy="-10" r="34" fill="#12162A" />
+          <circle cx="0" cy="-18" r="3.6" fill="#FFFFFF" />
+          <path d="M0 -29 V-24 M0 5 V10 M-14 -10 H-9 M9 -10 H14 M-10 -20 L-6 -16 M6 -4 L10 0 M10 -20 L6 -16 M-6 -4 L-10 0" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+        </g>
+      </svg>
+      <div class="hero-scrim"></div>
+      <div class="hero-center">
+        <p class="hero-kicker is-caps">DISTRICT PASS &middot; RAJ NAGAR EXTENSION</p>
+        <h1 class="hero-headline">Ghaziabad&rsquo;s 24/7<br />fitness sanctuary</h1>
+        <div class="hero-cta-wrap">
+          <button class="btn-cult-white" type="button" data-open-trial="3-Day Free Pass">
+            <span>TRY FOR FREE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: 5,000 Sq. Ft. Performance Floor -->
+    <div class="hero-slide" data-slide="1">
+      <img class="hero-photo" src="../assets/hero-gym.jpg" alt="Fitness District 5,000 sq. ft. strength floor" />
+      <div class="hero-scrim"></div>
+      <div class="hero-center">
+        <p class="hero-kicker">Train any hour &middot; Open 24/7</p>
+        <h2 class="hero-headline">5,000+ Sq. Ft.</h2>
+        <p class="hero-sub">Calibrated Olympic racks, Hyrox turf sled lane, and zero-wait evening capacity in Raj Nagar Extension.</p>
+        <div class="hero-cta-wrap">
+          <button class="btn-cult-white" type="button" data-open-trial="3-Day Free Pass">
+            <span>TRY FOR FREE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Separate Gender-Specific Steam & Hot/Cold Showers -->
+    <div class="hero-slide" data-slide="2">
+      <img class="hero-photo" src="../assets/recovery-suite.jpg" alt="Private steam room and hot cold showers" />
+      <div class="hero-scrim"></div>
+      <div class="hero-center">
+        <p class="hero-kicker">Gender-specific suites</p>
+        <h2 class="hero-headline">Steam &amp; Showers</h2>
+        <p class="hero-sub">Dedicated men&rsquo;s and women&rsquo;s steam rooms with instant hot &amp; cold shower suites included in every plan.</p>
+        <div class="hero-cta-wrap">
+          <button class="btn-cult-white" type="button" data-open-trial="3-Day Free Pass">
+            <span>TRY FOR FREE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Complimentary Coffee Bar -->
+    <div class="hero-slide" data-slide="3">
+      <img class="hero-photo" src="../assets/coffee-bar.jpg" alt="Complimentary member espresso and cold brew bar" />
+      <div class="hero-scrim"></div>
+      <div class="hero-center">
+        <p class="hero-kicker">Always on the house</p>
+        <h2 class="hero-headline">Free Coffee Bar</h2>
+        <p class="hero-sub">Freshly pulled espresso, Americano, and cold brew before or after every 24/7 training session.</p>
+        <div class="hero-cta-wrap">
+          <button class="btn-cult-white" type="button" data-open-trial="3-Day Free Pass">
+            <span>TRY FOR FREE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-story-bar" role="tablist" aria-label="Hero Highlights">
+      <button class="story-pill is-active" type="button" data-slide-btn="0">District Pass</button>
+      <button class="story-pill" type="button" data-slide-btn="1">5,000 Sq. Ft.</button>
+      <button class="story-pill" type="button" data-slide-btn="2">Steam &amp; Showers</button>
+      <button class="story-pill" type="button" data-slide-btn="3">Free Coffee</button>
+    </div>
+  </section>
+
+  <!-- MID-PAGE NAVY BACKDROP -->
+  <div class="navy-backdrop">
+    <!-- C. COMMUNITY SECTION ("the coolest fitness community") -->
+    <section class="community-sec" id="community">
+      <div class="container">
+        <h2 class="community-title">the coolest fitness community</h2>
+        <div class="community-strip">
+          <article class="comm-card">
+            <img src="../assets/hero-gym.jpg" alt="5,000 sq. ft. Olympic strength arena" />
+            <div class="comm-scrim">
+              <p class="comm-caption">5,000 sq. ft. floor<br />in Raj Nagar Ext.</p>
+            </div>
+          </article>
+          <article class="comm-card">
+            <img src="../assets/conditioning-turf.jpg" alt="24/7 group turf conditioning" />
+            <div class="comm-scrim">
+              <p class="comm-caption">Open 24/7 / 365<br />biometric entry</p>
+            </div>
+          </article>
+          <article class="comm-card">
+            <img src="../assets/recovery-suite.jpg" alt="Separate steam and hot cold showers" />
+            <div class="comm-scrim">
+              <p class="comm-caption">Separate M/F steam<br />&amp; hot/cold showers</p>
+            </div>
+          </article>
+          <article class="comm-card">
+            <img src="../assets/coffee-bar.jpg" alt="Complimentary member coffee bar" />
+            <div class="comm-scrim">
+              <p class="comm-caption">Complimentary<br />fresh coffee bar</p>
+            </div>
+          </article>
+          <article class="comm-card">
+            <img src="../assets/personal-coaching.jpg" alt="Strength coaching at Fitness District" />
+            <div class="comm-scrim">
+              <p class="comm-caption">Everyday energy<br />is contagious</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. DISTRICT PASS TIER COMPARISON (ELITE / PRO CARDS) -->
+    <section class="pass-sec" id="passes">
+      <div class="container">
+        <div class="sec-head-left">
+          <h2>Choose a District pass</h2>
+          <p>for all your 24/7 fitness needs</p>
+        </div>
+
+        <div class="pass-grid">
+          <!-- ELITE CARD -->
+          <article class="pass-card is-elite">
+            <div class="pass-top">
+              <div>
+                <div class="pass-brand">Districtpass</div>
+                <div class="pass-tier-row">
+                  <span class="tier-badge-circle elite" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </span>
+                  <span class="tier-name elite">ELITE</span>
+                </div>
+              </div>
+              <svg class="pass-watermark" width="38" height="38" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="11" r="2.6" fill="#FFFFFF" />
+                <path d="M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="pass-desc">
+              Unlimited 24/7 access to <strong>all coached Hyrox &amp; Barbell classes, 5,000 sq. ft. floor, steam &amp; free coffee</strong>
+            </p>
+
+            <hr class="pass-divider" />
+
+            <div class="pass-bottom">
+              <div>
+                <span class="price-label">STARTING AT</span>
+                <span class="price-val">&#8377;7,499/mo*</span>
+              </div>
+              <button class="btn-cult-white" type="button" data-open-trial="Districtpass ELITE">
+                <span>KNOW MORE</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- PRO CARD -->
+          <article class="pass-card is-pro">
+            <div class="pass-top">
+              <div>
+                <div class="pass-brand">Districtpass</div>
+                <div class="pass-tier-row">
+                  <span class="tier-badge-circle pro" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                  </span>
+                  <span class="tier-name pro">PRO</span>
+                </div>
+              </div>
+              <svg class="pass-watermark" width="38" height="38" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="11" r="2.6" fill="#FFFFFF" />
+                <path d="M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="pass-desc">
+              Unlimited 24/7 access to <strong>the 5,000 sq. ft. strength arena, gender-specific steam &amp; hot/cold showers</strong>
+            </p>
+
+            <hr class="pass-divider" />
+
+            <div class="pass-bottom">
+              <div>
+                <span class="price-label">STARTING AT</span>
+                <span class="price-val">&#8377;4,999/mo*</span>
+              </div>
+              <button class="btn-cult-white" type="button" data-open-trial="Districtpass PRO">
+                <span>KNOW MORE</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MORE SERVICES BY DISTRICT (3 + 2 INDIGO-SLATE CARDS) -->
+    <section class="services-sec" id="services">
+      <div class="container">
+        <div class="services-header">
+          <h2>More spaces</h2>
+          <p>at Fitness District</p>
+        </div>
+
+        <div class="services-grid-top">
+          <!-- Card 1: Strength Arena -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="../assets/hero-gym.jpg" alt="5,000 sq. ft. Strength Arena" />
+            </div>
+            <div class="service-body">
+              <h3>5,000 Sq. Ft.</h3>
+              <p class="service-sub">Calibrated iron &amp; conditioning arena open round the clock</p>
+              <ul class="service-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Competition Olympic squat racks &amp; deadlift platforms</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>25m Hyrox sprint turf with prowler sleds</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Biomechanically tuned plate-loaded machines</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>24/7 biometric access &amp; full power backup</li>
+              </ul>
+              <button class="btn-service-more" type="button" data-open-trial="5,000 Sq. Ft. Floor Tour">KNOW MORE</button>
+            </div>
+          </article>
+
+          <!-- Card 2: Steam & Showers -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="../assets/recovery-suite.jpg" alt="Separate Steam and Hot Cold Showers" />
+            </div>
+            <div class="service-body">
+              <h3>Steam &amp; Showers</h3>
+              <p class="service-sub">Gender-specific wet suites for deep recovery after lifting</p>
+              <ul class="service-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Separate men&rsquo;s &amp; women&rsquo;s cedar steam rooms</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Contrast hot &amp; cold shower bays with towels</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Private lockers &amp; sanitized changing suites</li>
+              </ul>
+              <button class="btn-service-more" type="button" data-open-trial="Recovery Suite Access">KNOW MORE</button>
+            </div>
+          </article>
+
+          <!-- Card 3: Free Coffee Bar -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="../assets/coffee-bar.jpg" alt="Complimentary Espresso and Coffee Bar" />
+            </div>
+            <div class="service-body">
+              <h3>Coffee Bar</h3>
+              <p class="service-sub">Complimentary fresh-brewed fuel included with membership</p>
+              <ul class="service-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Free double-shot espresso &amp; Americano on tap</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Slow-steeped cold brew for pre-lift focus</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Zero extra charge—unlimited member pours</li>
+              </ul>
+              <button class="btn-service-more" type="button" data-open-trial="Free Coffee + Day Pass">KNOW MORE</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-grid-bottom">
+          <!-- Card 4: Hyrox & Conditioning -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="../assets/conditioning-turf.jpg" alt="Hyrox Conditioning Batches" />
+            </div>
+            <div class="service-body">
+              <h3>Hyrox Engine</h3>
+              <p class="service-sub">Small-batch turf conditioning &amp; metabolic intervals</p>
+              <ul class="service-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Concept2 SkiErgs, RowErgs, and Assault AirBikes</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Coached morning &amp; evening high-output batches</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Live pacing splits &amp; heart-rate conditioning</li>
+              </ul>
+              <button class="btn-service-more" type="button" data-open-trial="Hyrox Engine Session">KNOW MORE</button>
+            </div>
+          </article>
+
+          <!-- Card 5: 1-on-1 Coaching -->
+          <article class="service-card">
+            <div class="service-media">
+              <img src="../assets/personal-coaching.jpg" alt="1-on-1 Personal Coaching" />
+            </div>
+            <div class="service-body">
+              <h3>Founders 1:1</h3>
+              <p class="service-sub">Dedicated strength coaching &amp; tailored nutrition plans</p>
+              <ul class="service-bullets">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Custom progressive strength programming</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Bi-weekly InBody composition &amp; macro tracking</li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>Private locker + post-session steam access</li>
+              </ul>
+              <button class="btn-service-more" type="button" data-open-trial="Founders 1:1 Consult">KNOW MORE</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. APP / DIGITAL KEY PROMO BANNER -->
+    <section class="promo-sec">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-copy">
+            <h2>Get your 24/7 digital key &amp; trial</h2>
+            <button class="btn-cult-white btn-promo-wide" type="button" data-open-trial="24/7 Digital Key Trial">
+              <span>GET 3-DAY PASS</span>
+            </button>
+          </div>
+
+          <div class="promo-visual">
+            <div class="phones-cluster">
+              <div class="phone-mock side">
+                <span class="phone-cap" style="color:#FFD579;">5,000 SQ FT</span>
+                <p style="font-size:0.65rem;color:rgba(255,255,255,0.62);margin:0.4rem 0 0;">Live Crowd Meter &amp; Slot Booking</p>
+              </div>
+              <div class="phone-mock center">
+                <div class="qr-box" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="#090C26">
+                    <rect x="2" y="2" width="7" height="7" rx="1" />
+                    <rect x="4" y="4" width="3" height="3" fill="#FFF" />
+                    <rect x="15" y="2" width="7" height="7" rx="1" />
+                    <rect x="17" y="4" width="3" height="3" fill="#FFF" />
+                    <rect x="2" y="15" width="7" height="7" rx="1" />
+                    <rect x="4" y="17" width="3" height="3" fill="#FFF" />
+                    <rect x="11" y="4" width="2" height="5" />
+                    <rect x="11" y="11" width="5" height="2" />
+                    <rect x="15" y="15" width="3" height="3" />
+                    <rect x="19" y="17" width="3" height="5" />
+                    <rect x="11" y="18" width="2" height="4" />
+                  </svg>
+                </div>
+                <span class="phone-cap">24/7 QR ENTRY</span>
+              </div>
+              <div class="phone-mock side">
+                <span class="phone-cap" style="color:#5CF1FF;">STEAM + BREW</span>
+                <p style="font-size:0.65rem;color:rgba(255,255,255,0.62);margin:0.4rem 0 0;">Free Coffee &amp; Recovery</p>
+              </div>
+            </div>
+
+            <div class="laurel-badge">
+              <div class="laurel-stat">
+                <strong>4.9 &#9733;</strong>
+                <span>Member Rating</span>
+              </div>
+              <div class="laurel-div"></div>
+              <div class="laurel-stat">
+                <strong>24/7</strong>
+                <span>Raj Nagar Ext.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- G. FAQS ACCORDION (#15171C) -->
+  <section class="faq-sec" id="faqs">
+    <div class="container faq-inner">
+      <h2>FAQs</h2>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="true" data-faq-btn>
+          <span>What is included in a Fitness District 24/7 membership?</span>
+          <span class="faq-icon" data-faq-icon>&minus;</span>
+        </button>
+        <div class="faq-panel" data-faq-panel>
+          Every Districtpass gives you round-the-clock 24/7 biometric access to our 5,000 sq. ft. strength &amp; conditioning floor in Raj Nagar Extension, separate gender-specific steam rooms, hot &amp; cold shower suites, and unlimited complimentary coffee at the espresso bar.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false" data-faq-btn>
+          <span>Are the steam rooms and showers gender-specific?</span>
+          <span class="faq-icon" data-faq-icon>+</span>
+        </button>
+        <div class="faq-panel" hidden data-faq-panel>
+          Yes. Men&rsquo;s and women&rsquo;s locker suites are completely separate, each equipped with a private cedar steam room, instant hot &amp; cold contrast showers, changing bays, and fresh towels.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false" data-faq-btn>
+          <span>Is the coffee bar really free for every member?</span>
+          <span class="faq-icon" data-faq-icon>+</span>
+        </button>
+        <div class="faq-panel" hidden data-faq-panel>
+          Yes—espresso, Americano, black coffee, and cold brew are complimentary for all active members and 3-day trial guests, available day and night.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false" data-faq-btn>
+          <span>Can I try the gym before choosing ELITE or PRO?</span>
+          <span class="faq-icon" data-faq-icon>+</span>
+        </button>
+        <div class="faq-panel" hidden data-faq-panel>
+          Absolutely. Claim a 3-Day Free Pass using any button on this page to test the 5,000 sq. ft. equipment floor at your preferred hour, try a steam &amp; shower reset, and meet our coaches in Raj Nagar Extension.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. AMBIENT GLOW FOOTER -->
+  <footer class="cult-footer" aria-label="Fitness District footer">
+    <div class="container">
+      <a href="#top" class="brand-link">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="11" r="2.6" fill="#FFFFFF" />
+          <path d="M16 4V8M16 24V28M4 16H8M24 16H28M7.5 7.5L10.5 10.5M21.5 21.5L24.5 24.5M24.5 7.5L21.5 10.5M10.5 21.5L7.5 24.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M11 22C12.2 18.2 14 16.5 16 16.5C18 16.5 19.8 18.2 21 22" stroke="#FF5E7E" stroke-width="2.3" stroke-linecap="round" />
+        </svg>
+        <span class="brand-wordmark">district</span>
+      </a>
+
+      <div class="footer-grid">
+        <ul class="footer-col">
+          <li><a href="#passes">Districtpass ELITE</a></li>
+          <li><a href="#passes">Districtpass PRO</a></li>
+          <li><a href="#services">5,000 Sq. Ft. Arena</a></li>
+          <li><a href="#services">Separate Steam &amp; Showers</a></li>
+          <li><a href="#services">Complimentary Coffee Bar</a></li>
+        </ul>
+
+        <ul class="footer-col">
+          <li><a href="#community">Community Events</a></li>
+          <li><a href="#services">Hyrox Conditioning</a></li>
+          <li><a href="#services">Personal Coaching</a></li>
+          <li><a href="#faqs">Membership FAQs</a></li>
+        </ul>
+
+        <ul class="footer-col">
+          <li><a href="#top">Raj Nagar Extension, Ghaziabad</a></li>
+          <li><a href="#top">Open 24/7 &middot; 365 Days</a></li>
+          <li><a href="#" data-open-trial="3-Day Free Pass">Book 3-Day Free Trial</a></li>
+          <li><a href="#faqs">Club Guidelines</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-row" aria-label="Social Links">
+          <a href="#top" class="social-dot" aria-label="YouTube">&#9654;</a>
+          <a href="#top" class="social-dot" aria-label="Instagram">IG</a>
+          <a href="#top" class="social-dot" aria-label="X">X</a>
+          <a href="#top" class="social-dot" aria-label="WhatsApp">WA</a>
+          <a href="#top" class="social-dot" aria-label="LinkedIn">in</a>
+        </div>
+
+        <div class="store-badges">
+          <a href="#" class="store-pill" data-open-trial="24/7 QR Key">
+            <span>ACCESS KEY</span>
+            <strong>24/7 Biometric QR</strong>
+          </a>
+          <a href="#" class="store-pill" data-open-trial="3-Day Free Pass">
+            <span>RAJ NAGAR EXT.</span>
+            <strong>Claim 3-Day Pass</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TRIAL PASS MODAL -->
+  <div class="modal-backdrop" hidden data-trial-backdrop>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="trial-title">
+      <div class="modal-top">
+        <h3 id="trial-title">Claim 3-Day Free Pass</h3>
+        <button class="modal-close" type="button" aria-label="Close modal" data-trial-close>&times;</button>
+      </div>
+
+      <form class="modal-form" data-trial-form>
+        <div class="field">
+          <label for="fd-plan">Selected Pass</label>
+          <input id="fd-plan" name="plan" type="text" readonly value="3-Day Free Pass" data-trial-plan />
+        </div>
+        <div class="field">
+          <label for="fd-name">Full Name</label>
+          <input id="fd-name" name="name" type="text" placeholder="Aarav Sharma" required />
+        </div>
+        <div class="field">
+          <label for="fd-phone">WhatsApp Number</label>
+          <input id="fd-phone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" required />
+        </div>
+        <div class="field">
+          <label for="fd-slot">Preferred Training Window</label>
+          <select id="fd-slot" name="slot">
+            <option>Early Morning (05:00 - 09:00)</option>
+            <option>Midday / Coffee + Lift (11:00 - 16:00)</option>
+            <option>Peak Evening (17:30 - 21:30)</option>
+            <option>Late Night 24/7 (22:00 - 04:30)</option>
+          </select>
+        </div>
+        <button class="btn-cult-white" type="submit" style="width:100%;margin-top:0.35rem;">
+          <span>ACTIVATE FREE PASS</span>
+        </button>
+      </form>
+
+      <div class="modal-success" hidden data-trial-success></div>
+    </div>
+  </div>
+
+  <script>
+    // Hero interactive story slides
+    const slides = document.querySelectorAll("[data-slide]");
+    const slideBtns = document.querySelectorAll("[data-slide-btn]");
+    let activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = index;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+      slideBtns.forEach((b, i) => b.classList.toggle("is-active", i === index));
+    }
+
+    slideBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showSlide(Number(btn.dataset.slideBtn));
+      });
+    });
+
+    // Memberships dropdown
+    const dropBtn = document.querySelector("[data-dropdown-btn]");
+    const dropMenu = document.querySelector("[data-dropdown-menu]");
+    if (dropBtn && dropMenu) {
+      dropBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = dropMenu.hidden;
+        dropMenu.hidden = !open;
+        dropBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => {
+        dropMenu.hidden = true;
+        dropBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    // Mobile drawer
+    const mobileBtn = document.querySelector("[data-mobile-btn]");
+    const mobileDrawer = document.querySelector("[data-mobile-drawer]");
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener("click", () => {
+        mobileDrawer.hidden = !mobileDrawer.hidden;
+      });
+      mobileDrawer.querySelectorAll("[data-mobile-close]").forEach((a) => {
+        a.addEventListener("click", () => {
+          mobileDrawer.hidden = true;
+        });
+      });
+    }
+
+    // FAQ accordion
+    document.querySelectorAll("[data-faq-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const panel = item.querySelector("[data-faq-panel]");
+        const icon = btn.querySelector("[data-faq-icon]");
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        panel.hidden = isOpen;
+        icon.textContent = isOpen ? "+" : "\u2212";
+      });
+    });
+
+    // Trial modal
+    const backdrop = document.querySelector("[data-trial-backdrop]");
+    const form = document.querySelector("[data-trial-form]");
+    const successBox = document.querySelector("[data-trial-success]");
+    const planInput = document.querySelector("[data-trial-plan]");
+
+    function openTrial(planName) {
+      if (!backdrop) return;
+      form.hidden = false;
+      successBox.hidden = true;
+      form.reset();
+      if (planInput && planName) planInput.value = planName;
+      backdrop.hidden = false;
+    }
+
+    document.querySelectorAll("[data-open-trial]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openTrial(el.dataset.openTrial || "3-Day Free Pass");
+      });
+    });
+
+    document.querySelector("[data-trial-close]")?.addEventListener("click", () => {
+      backdrop.hidden = true;
+    });
+
+    backdrop?.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.hidden = true;
+    });
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "Member").trim();
+      const plan = String(data.get("plan") || "3-Day Free Pass");
+      const slot = String(data.get("slot") || "");
+      successBox.textContent = `${name}, your ${plan} for Raj Nagar Extension (${slot}) is confirmed. Your 24/7 QR entry pass & free coffee bar voucher have been queued for WhatsApp.`;
+      form.hidden = true;
+      successBox.hidden = false;
+    });
+  </script>
+</body>
+</html>

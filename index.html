@@ -122,11 +122,11 @@
 
     .viewport-group[hidden] { display: none; }
 
-    /* ALL-3 GRID VIEW */
+    /* ALL-4 GRID VIEW */
     .grid-stage {
       padding: 1.25rem;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
       flex: 1;
     }
@@ -252,10 +252,11 @@
 
       <div class="controls">
         <div class="pill-group" role="tablist" aria-label="Website Concept View">
-          <button class="ctrl-btn is-active" type="button" data-view="all">All 3 Websites</button>
+          <button class="ctrl-btn is-active" type="button" data-view="all">All 4 Websites</button>
           <button class="ctrl-btn" type="button" data-view="brutalist">01 Brutalist Iron</button>
           <button class="ctrl-btn" type="button" data-view="daylight">02 Daylight Sanctuary</button>
           <button class="ctrl-btn" type="button" data-view="kinetic">03 Midnight Kinetic</button>
+          <button class="ctrl-btn" type="button" data-view="cult">04 Cult Midnight</button>
         </div>
 
         <div class="pill-group viewport-group" hidden data-viewport-group>
@@ -269,7 +270,7 @@
       </div>
     </header>
 
-    <!-- ALL 3 SIDE-BY-SIDE ON ONE PAGE -->
+    <!-- ALL 4 IN 2x2 GRID ON ONE PAGE -->
     <main class="grid-stage" data-grid-stage>
       <section class="concept-card">
         <div class="concept-head">
@@ -312,6 +313,20 @@
         </div>
         <iframe class="concept-frame" src="concepts/kinetic.html" title="Concept 03: Midnight Kinetic 24/7"></iframe>
       </section>
+
+      <section class="concept-card">
+        <div class="concept-head">
+          <div class="concept-meta">
+            <span class="concept-tag">CONCEPT 04 &middot; OBSIDIAN, INDIGO &amp; GOLD/CORAL</span>
+            <span class="concept-name">Cult Midnight Pass</span>
+          </div>
+          <div class="concept-actions">
+            <button class="mini-btn" type="button" data-focus="cult">Expand</button>
+            <a class="mini-btn" href="concepts/cult.html" target="_blank" rel="noopener">&#8599;</a>
+          </div>
+        </div>
+        <iframe class="concept-frame" src="concepts/cult.html" title="Concept 04: Cult Midnight Pass"></iframe>
+      </section>
     </main>
 
     <!-- SINGLE EXPANDED VIEW -->
@@ -325,6 +340,7 @@
       brutalist: "concepts/brutalist.html",
       daylight: "concepts/daylight.html",
       kinetic: "concepts/kinetic.html",
+      cult: "concepts/cult.html",
     };
 
     const viewButtons = document.querySelectorAll("[data-view]");
