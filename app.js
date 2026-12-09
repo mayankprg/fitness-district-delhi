@@ -1,101 +1,216 @@
-const CLUB_SCHEDULES = {
-  morning: {
-    label: "Raj Nagar Extension, Ghaziabad",
-    address: "RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017",
-    transit: "OPEN 24/7 · 5,000 SQ. FT. · FREE COFFEE BAR",
-    sessions: [
-      { time: "06:00 IST", title: "Barbell Foundations", coach: "Coach Vikram Rathore", spots: "3 SPOTS LEFT" },
-      { time: "07:30 IST", title: "Hyrox Engine 60", coach: "Coach Ananya Nair", spots: "2 SPOTS LEFT" },
-      { time: "09:00 IST", title: "FRC Joint Mobility", coach: "Coach Rhea Sethi", spots: "5 SPOTS LEFT" },
-      { time: "11:30 IST", title: "Open Floor + Coffee Bar", coach: "Self-Guided / 24/7", spots: "OPEN ACCESS" },
-    ],
-  },
-  evening: {
-    label: "Raj Nagar Extension, Ghaziabad",
-    address: "RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017",
-    transit: "OPEN 24/7 · GENDER-SPECIFIC STEAM & HOT/COLD SHOWERS",
-    sessions: [
-      { time: "17:30 IST", title: "Lower Body Strength", coach: "Coach Rhea Sethi", spots: "4 SPOTS LEFT" },
-      { time: "19:00 IST", title: "Metabolic Sled & Erg", coach: "Coach Devansh Kapoor", spots: "2 SPOTS LEFT" },
-      { time: "20:30 IST", title: "Combat Conditioning", coach: "Coach Arjun Bisht", spots: "3 SPOTS LEFT" },
-      { time: "22:00 - 05:00", title: "24/7 Night Iron Access", coach: "Biometric Entry", spots: "OPEN 24/7" },
-    ],
-  },
+const CONCEPTS_CONFIG = {
+  // Feature detection helpers per Modern Web Guidance
+  prefersReducedMotion: () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
 };
 
-function initMobileMenu() {
-  const toggle = document.querySelector("[data-menu-toggle]");
-  const drawer = document.querySelector("[data-mobile-drawer]");
-  if (!toggle || !drawer) return;
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    supportsDisplayTransition = false;
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
 
-  const setOpen = (isOpen) => {
-    toggle.setAttribute("aria-expanded", String(isOpen));
-    drawer.hidden = !isOpen;
-  };
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+}
 
-  toggle.addEventListener("click", () => {
-    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-    setOpen(!isExpanded);
+async function closeTopLayerDialog(dialog) {
+  if (!dialog.open) return;
+
+  if (!supportsTopLayerExit() && !CONCEPTS_CONFIG.prefersReducedMotion()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 1000)),
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+
+  dialog.close();
+}
+
+function initMobileDrawer() {
+  const drawer = document.getElementById("mobile-menu");
+  const openBtn = document.getElementById("drawer-open");
+  if (!drawer || !openBtn) return { closeImmediate: () => {} };
+
+  const scroller = drawer.querySelector(".Drawer-scroller");
+  const sheet = drawer.querySelector(".Drawer-sheet");
+  const closeBtn = drawer.querySelector("#drawer-close");
+  if (!scroller || !sheet || !closeBtn) return { closeImmediate: () => {} };
+
+  const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+
+  async function openDrawer() {
+    if (drawer.open) return;
+    drawer.showModal();
+
+    if (!CSS.supports("scroll-initial-target", "nearest")) {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }
+
+    scroller.scrollTo({ left: 0, behavior: "auto" });
+  }
+
+  function closeDrawer() {
+    if (!drawer.open) return;
+    scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+  }
+
+  function closeImmediate() {
+    if (drawer.open) {
+      drawer.close();
+      openBtn.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  if (!CSS.supports("animation-timeline: scroll()")) {
+    scroller.addEventListener("scroll", () => {
+      const width = sheet.offsetWidth || 1;
+      const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / width));
+      drawer.style.setProperty("--drawer-backdrop", String(ratio));
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
+      if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+        drawer.close();
+        openBtn.setAttribute("aria-expanded", "false");
+      }
+      if (entry.intersectionRatio === 1 && drawer.open) {
+        openBtn.setAttribute("aria-expanded", "true");
+      }
+    },
+    { root: drawer, threshold: [visibleThreshold, 1] }
+  );
+  observer.observe(sheet);
+
+  openBtn.addEventListener("click", openDrawer);
+  closeBtn.addEventListener("click", closeDrawer);
+
+  drawer.addEventListener("click", (event) => {
+    if (!sheet.contains(event.target)) {
+      closeDrawer();
+    }
+  });
+
+  drawer.addEventListener("cancel", (event) => {
+    if (event.cancelable) {
+      event.preventDefault();
+      closeDrawer();
+    }
+  });
+
+  drawer.addEventListener("close", () => {
+    openBtn.setAttribute("aria-expanded", "false");
   });
 
   drawer.querySelectorAll("[data-mobile-link]").forEach((link) => {
-    link.addEventListener("click", () => setOpen(false));
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      const target = href?.startsWith("#") ? document.querySelector(href) : null;
+      if (target) {
+        event.preventDefault();
+        closeImmediate();
+        target.scrollIntoView({
+          behavior: CONCEPTS_CONFIG.prefersReducedMotion() ? "auto" : "smooth",
+        });
+        history.replaceState(null, "", href);
+      } else {
+        closeImmediate();
+      }
+    });
   });
+
+  return { closeImmediate };
 }
 
 function initScheduleTabs(openModal) {
-  const tabButtons = document.querySelectorAll("[data-club]");
-  const metaEl = document.querySelector("[data-club-meta]");
-  const listEl = document.querySelector("[data-schedule-list]");
-  if (!tabButtons.length || !metaEl || !listEl) return;
+  const tabButtons = Array.from(document.querySelectorAll("[data-club]"));
+  const panels = Array.from(document.querySelectorAll("[data-panel]"));
+  if (!tabButtons.length || !panels.length) return;
 
-  const renderClub = (clubKey) => {
-    const club = CLUB_SCHEDULES[clubKey];
-    if (!club) return;
-
-    tabButtons.forEach((btn) => {
-      const active = btn.dataset.club === clubKey;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-
-    metaEl.innerHTML = `
-      <span>${club.address}</span>
-      <span>${club.transit}</span>
-    `;
-
-    listEl.innerHTML = club.sessions
-      .map(
-        (session) => `
-        <div class="schedule-item">
-          <span class="schedule-time mono">${session.time}</span>
-          <span class="schedule-class">${session.title}</span>
-          <span class="schedule-coach">${session.coach}</span>
-          <span class="schedule-spots mono">${session.spots}</span>
-          <button
-            class="btn btn-outline"
-            type="button"
-            data-book-session="${club.label}"
-          >
-            Reserve
-          </button>
-        </div>
-      `
-      )
-      .join("");
-
-    listEl.querySelectorAll("[data-book-session]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openModal({ club: btn.dataset.bookSession, tier: "Session Trial" });
+  const setActiveClub = (clubKey) => {
+    const update = () => {
+      tabButtons.forEach((btn) => {
+        const active = btn.dataset.club === clubKey;
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        btn.toggleAttribute("focusgroupstart", active);
       });
-    });
+
+      panels.forEach((panel) => {
+        const active = panel.dataset.panel === clubKey;
+        if (active) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+        }
+      });
+    };
+
+    if (!document.startViewTransition || CONCEPTS_CONFIG.prefersReducedMotion()) {
+      update();
+    } else {
+      document.startViewTransition(update);
+    }
   };
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => renderClub(btn.dataset.club));
+  tabButtons.forEach((btn, index) => {
+    btn.addEventListener("click", () => setActiveClub(btn.dataset.club));
+
+    btn.addEventListener("focus", () => {
+      if (btn.getAttribute("aria-selected") !== "true") {
+        setActiveClub(btn.dataset.club);
+      }
+    });
+
+    btn.addEventListener("keydown", (event) => {
+      if (Object.hasOwn(HTMLElement.prototype, "focusGroup")) return;
+      let nextIndex = null;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabButtons.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = tabButtons.length - 1;
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        tabButtons[nextIndex].focus();
+      }
+    });
   });
 
-  renderClub("morning");
+  // Sync tab selection when find-in-page reveals a hidden="until-found" panel
+  panels.forEach((panel) => {
+    panel.addEventListener("beforematch", () => {
+      setActiveClub(panel.dataset.panel);
+    });
+  });
+
+  document.querySelectorAll("[data-book-session]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal({ club: btn.dataset.bookSession, tier: "Session Trial" });
+    });
+  });
 }
 
 function initBillingToggle() {
@@ -108,7 +223,6 @@ function initBillingToggle() {
       const cycle = btn.dataset.billing;
       buttons.forEach((item) => {
         const active = item.dataset.billing === cycle;
-        item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
 
@@ -119,23 +233,174 @@ function initBillingToggle() {
   });
 }
 
-function initTrialModal() {
-  const backdrop = document.querySelector("[data-modal-backdrop]");
-  const modal = backdrop?.querySelector(".modal");
+function initAccessibleValidation(root = document) {
+  const linkError = (el, shown) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute("aria-describedby") || "")
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+  };
+
+  const announcer = document.createElement("div");
+  announcer.setAttribute("aria-live", "polite");
+  announcer.classList.add("visually-hidden");
+  document.body.append(announcer);
+
+  let announceTimer;
+  let announcedField;
+
+  const spokenText = (node) => {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+      n.replaceWith(`${n.getAttribute("aria-label")}: `);
+    });
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  };
+
+  const announceError = (el) => {
+    const error = document.getElementById(el.dataset.error);
+    if (!error) return;
+    const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : "";
+    clearTimeout(announceTimer);
+    announcer.textContent = "";
+    announcedField = el;
+    announceTimer = setTimeout(() => {
+      announcer.textContent = label + spokenText(error);
+    }, 500);
+  };
+
+  const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
+  const dirtyState = new WeakMap();
+  const flagged = new WeakSet();
+  const announced = new WeakSet();
+
+  const isFieldInvalid = (el) => {
+    if (supportsUserInvalid) return el.matches(":user-invalid");
+    const state = dirtyState.get(el);
+    return Boolean(state?.hasInteracted && state?.hasBlurred && !el.validity.valid);
+  };
+
+  const syncAria = (el, announce = false) => {
+    if (!el.matches?.("input, select, textarea")) return;
+    const invalid = isFieldInvalid(el);
+
+    if (!supportsUserInvalid) {
+      const state = dirtyState.get(el);
+      const show = Boolean(state?.hasInteracted && state?.hasBlurred);
+      el.classList.toggle("user-invalid-fallback", show && !el.validity.valid);
+      el.classList.toggle("user-valid-fallback", show && el.validity.valid);
+    }
+
+    if (invalid) {
+      if (announce && !announced.has(el)) {
+        announceError(el);
+        announced.add(el);
+      }
+      el.setAttribute("aria-invalid", "true");
+      linkError(el, true);
+      flagged.add(el);
+    } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+      el.setAttribute("aria-invalid", "false");
+      linkError(el, false);
+      flagged.delete(el);
+      announced.delete(el);
+      if (announcedField === el) {
+        clearTimeout(announceTimer);
+        announcer.textContent = "";
+      }
+    }
+  };
+
+  root.querySelectorAll("input, select, textarea").forEach((el) => syncAria(el));
+
+  root.addEventListener(
+    "blur",
+    (e) => {
+      const el = e.target;
+      if (!supportsUserInvalid && el.matches?.("input, select, textarea")) {
+        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        state.hasBlurred = true;
+        dirtyState.set(el, state);
+      }
+      syncAria(el, true);
+    },
+    true
+  );
+
+  root.addEventListener("input", (e) => {
+    const el = e.target;
+    if (!supportsUserInvalid && el.matches?.("input, select, textarea")) {
+      const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+      state.hasInteracted = true;
+      dirtyState.set(el, state);
+    }
+    if (el.hasAttribute?.("aria-invalid")) syncAria(el);
+  });
+
+  root.addEventListener(
+    "change",
+    (e) => {
+      const el = e.target;
+      if (!supportsUserInvalid && el.matches?.("input, select, textarea")) {
+        const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+        state.hasInteracted = true;
+        state.hasBlurred = true;
+        dirtyState.set(el, state);
+      }
+      syncAria(el, true);
+    },
+    true
+  );
+
+  root.addEventListener(
+    "invalid",
+    (e) => {
+      const el = e.target;
+      if (!supportsUserInvalid) {
+        dirtyState.set(el, { hasInteracted: true, hasBlurred: true });
+      }
+      announced.add(el);
+      syncAria(el);
+    },
+    true
+  );
+
+  root.addEventListener(
+    "reset",
+    (e) => {
+      setTimeout(() => {
+        [...(e.target.elements || [])].forEach((el) => {
+          dirtyState.delete(el);
+          el.classList?.remove("user-invalid-fallback", "user-valid-fallback");
+          syncAria(el);
+        });
+      });
+    },
+    true
+  );
+}
+
+function initTrialModal(drawerApi) {
+  const dialog = document.querySelector("[data-trial-dialog]");
   const form = document.querySelector("[data-trial-form]");
   const successBox = document.querySelector("[data-modal-success]");
+  const successHeading = document.querySelector("[data-success-heading]");
   const summaryEl = document.querySelector("[data-success-summary]");
   const tierInput = document.querySelector("[data-tier-input]");
   const clubSelect = document.getElementById("trial-club");
 
-  if (!backdrop || !modal || !form || !successBox || !summaryEl) {
+  if (!dialog || !form || !successBox || !summaryEl) {
     return () => {};
   }
 
-  let lastFocused = null;
-
   const openModal = ({ club, tier } = {}) => {
-    lastFocused = document.activeElement;
+    drawerApi?.closeImmediate();
+    dialog.removeAttribute("data-closing");
     form.hidden = false;
     successBox.hidden = true;
     form.reset();
@@ -147,16 +412,8 @@ function initTrialModal() {
       clubSelect.value = club;
     }
 
-    backdrop.hidden = false;
-    document.body.style.overflow = "hidden";
-    modal.focus();
-  };
-
-  const closeModal = () => {
-    backdrop.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocused instanceof HTMLElement) {
-      lastFocused.focus();
+    if (!dialog.open) {
+      dialog.showModal();
     }
   };
 
@@ -166,19 +423,40 @@ function initTrialModal() {
     });
   });
 
-  backdrop.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", closeModal);
+  // Fallback for close buttons without Invoker Commands + top-layer exit animation
+  dialog.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      if (!supportsTopLayerExit() || !("commandForElement" in HTMLButtonElement.prototype)) {
+        event.preventDefault();
+        closeTopLayerDialog(dialog);
+      }
+    });
   });
 
-  backdrop.addEventListener("click", (event) => {
-    if (event.target === backdrop) closeModal();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !backdrop.hidden) {
-      closeModal();
+  // Route native cancel (Esc) through exit animation fallback when needed
+  dialog.addEventListener("cancel", (event) => {
+    if (!supportsTopLayerExit() && !CONCEPTS_CONFIG.prefersReducedMotion()) {
+      event.preventDefault();
+      closeTopLayerDialog(dialog);
     }
   });
+
+  // Light-dismiss fallback for browsers without <dialog closedby="any">
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) {
+        closeTopLayerDialog(dialog);
+      }
+    });
+  }
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -190,14 +468,16 @@ function initTrialModal() {
     summaryEl.textContent = `${name}, your 3-day pass for ${club} (${slot}) is reserved. Check WhatsApp for your QR entry key.`;
     form.hidden = true;
     successBox.hidden = false;
+    successHeading?.focus();
   });
 
   return openModal;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initMobileMenu();
-  const openModal = initTrialModal();
+  const drawerApi = initMobileDrawer();
+  initAccessibleValidation(document);
+  const openModal = initTrialModal(drawerApi);
   initScheduleTabs(openModal);
   initBillingToggle();
 });

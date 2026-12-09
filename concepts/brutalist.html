@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="text-scale" content="scale" />
   <title>Fitness District — Raj Nagar Extension, Ghaziabad | 24/7 Strength &amp; Recovery</title>
   <meta
     name="description"
@@ -16,12 +18,12 @@
   />
   <link rel="stylesheet" href="../styles.css" />
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a href="#" class="brand" aria-label="Fitness District Home">
+      <a href="#top" class="brand" aria-label="Fitness District Home">
         <span class="brand-mark" aria-hidden="true">FD</span>
         <span class="brand-text">
           <span class="brand-name">FITNESS DISTRICT</span>
@@ -42,32 +44,50 @@
         </button>
         <button
           class="menu-toggle"
+          id="drawer-open"
           type="button"
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Open navigation menu"
           data-menu-toggle
         >
-          <span></span>
-          <span></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
         </button>
       </div>
     </div>
+  </header>
 
-    <div class="mobile-drawer" id="mobile-menu" hidden data-mobile-drawer>
-      <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#disciplines" data-mobile-link>Disciplines</a>
-        <a href="#delhi-standard" data-mobile-link>The Standard</a>
-        <a href="#schedule" data-mobile-link>Schedule</a>
-        <a href="#membership" data-mobile-link>Membership</a>
-        <button class="btn btn-primary btn-full" type="button" data-open-modal="trial">
+  <!-- MOBILE NAVIGATION DRAWER (Native <dialog> + Scroll-Snap Swipe) -->
+  <dialog class="Drawer" id="mobile-menu" aria-label="Mobile Navigation" data-mobile-drawer>
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobile Navigation">
+        <div class="Drawer-top">
+          <span class="brand-name">FITNESS DISTRICT</span>
+          <button
+            class="Drawer-close"
+            id="drawer-close"
+            type="button"
+            aria-label="Close navigation menu"
+            autofocus
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <ul class="Drawer-links">
+          <li><a href="#disciplines" data-mobile-link>Disciplines</a></li>
+          <li><a href="#delhi-standard" data-mobile-link>The Standard</a></li>
+          <li><a href="#schedule" data-mobile-link>Schedule</a></li>
+          <li><a href="#membership" data-mobile-link>Membership</a></li>
+        </ul>
+        <button class="btn btn-primary btn-full" type="button" data-open-modal="trial" data-mobile-cta>
           Book Trial Pass
         </button>
       </nav>
     </div>
-  </header>
+  </dialog>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- HERO: Asymmetric Editorial Poster -->
     <section class="hero">
       <div class="container hero-grid">
@@ -88,7 +108,7 @@
               Claim 3-Day Trial Pass
             </button>
             <a href="#membership" class="btn btn-ghost btn-lg">
-              View Membership &rarr;
+              View Membership <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
           <dl class="hero-telemetry mono">
@@ -112,9 +132,10 @@
             <img
               src="../assets/hero-gym.jpg"
               alt="Fitness District New Delhi main strength floor with calibrated barbells, squat racks, and sprint turf under warm architectural lighting"
-              width="1200"
-              height="900"
+              width="1344"
+              height="756"
               fetchpriority="high"
+              decoding="async"
             />
           </div>
           <figcaption class="media-caption mono">
@@ -269,9 +290,10 @@
           <img
             src="../assets/recovery-suite.jpg"
             alt="Fitness District basalt cold plunge and warm cedar sauna contrast recovery suite"
-            width="900"
-            height="1000"
+            width="1344"
+            height="756"
             loading="lazy"
+            decoding="async"
           />
           <figcaption class="media-caption mono">
             <span>ZONE 04 &mdash; GENDER-SPECIFIC STEAM &amp; SHOWER SUITES</span>
@@ -289,21 +311,31 @@
             <p class="eyebrow mono">03 / DAILY SESSIONS</p>
             <h2>TODAY&rsquo;S TRAINING TIMETABLE</h2>
           </div>
-          <div class="club-tabs" role="tablist" aria-label="Select Training Shift">
+          <div
+            class="club-tabs"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="Select Training Shift"
+          >
             <button
-              class="tab-btn is-active"
+              class="tab-btn"
+              id="tab-morning"
               type="button"
               role="tab"
               aria-selected="true"
+              tabindex="0"
+              focusgroupstart
               data-club="morning"
             >
               Morning Batches
             </button>
             <button
               class="tab-btn"
+              id="tab-evening"
               type="button"
               role="tab"
               aria-selected="false"
+              tabindex="-1"
               data-club="evening"
             >
               Evening &amp; Night (24/7)
@@ -311,13 +343,153 @@
           </div>
         </div>
 
-        <div class="club-meta mono" data-club-meta>
-          <span>RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017</span>
-          <span>OPEN 24/7 &middot; FREE MEMBER PARKING &amp; COFFEE BAR</span>
-        </div>
+        <div class="schedule-panels">
+          <div
+            class="schedule-panel"
+            id="panel-morning"
+            role="tabpanel"
+            aria-labelledby="tab-morning"
+            data-panel="morning"
+          >
+            <div class="schedule-panel-inner">
+              <div class="club-meta mono">
+                <span>RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017</span>
+                <span>OPEN 24/7 &middot; 5,000 SQ. FT. &middot; FREE COFFEE BAR</span>
+              </div>
+              <div class="schedule-list">
+                <div class="schedule-item">
+                  <span class="schedule-time mono">06:00 IST</span>
+                  <span class="schedule-class">Barbell Foundations</span>
+                  <span class="schedule-coach">Coach Vikram Rathore</span>
+                  <span class="schedule-spots mono">3 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Barbell Foundations at 06:00 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">07:30 IST</span>
+                  <span class="schedule-class">Hyrox Engine 60</span>
+                  <span class="schedule-coach">Coach Ananya Nair</span>
+                  <span class="schedule-spots mono">2 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Hyrox Engine 60 at 07:30 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">09:00 IST</span>
+                  <span class="schedule-class">FRC Joint Mobility</span>
+                  <span class="schedule-coach">Coach Rhea Sethi</span>
+                  <span class="schedule-spots mono">5 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve FRC Joint Mobility at 09:00 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">11:30 IST</span>
+                  <span class="schedule-class">Open Floor + Coffee Bar</span>
+                  <span class="schedule-coach">Self-Guided / 24/7</span>
+                  <span class="schedule-spots mono">OPEN ACCESS</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Open Floor + Coffee Bar at 11:30 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        <div class="schedule-list" data-schedule-list aria-live="polite">
-          <!-- Populated by app.js -->
+          <div
+            class="schedule-panel"
+            id="panel-evening"
+            role="tabpanel"
+            aria-labelledby="tab-evening"
+            data-panel="evening"
+            hidden="until-found"
+          >
+            <div class="schedule-panel-inner">
+              <div class="club-meta mono">
+                <span>RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017</span>
+                <span>OPEN 24/7 &middot; GENDER-SPECIFIC STEAM &amp; HOT/COLD SHOWERS</span>
+              </div>
+              <div class="schedule-list">
+                <div class="schedule-item">
+                  <span class="schedule-time mono">17:30 IST</span>
+                  <span class="schedule-class">Lower Body Strength</span>
+                  <span class="schedule-coach">Coach Rhea Sethi</span>
+                  <span class="schedule-spots mono">4 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Lower Body Strength at 17:30 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">19:00 IST</span>
+                  <span class="schedule-class">Metabolic Sled &amp; Erg</span>
+                  <span class="schedule-coach">Coach Devansh Kapoor</span>
+                  <span class="schedule-spots mono">2 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Metabolic Sled &amp; Erg at 19:00 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">20:30 IST</span>
+                  <span class="schedule-class">Combat Conditioning</span>
+                  <span class="schedule-coach">Coach Arjun Bisht</span>
+                  <span class="schedule-spots mono">3 SPOTS LEFT</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve Combat Conditioning at 20:30 IST"
+                  >
+                    Reserve
+                  </button>
+                </div>
+                <div class="schedule-item">
+                  <span class="schedule-time mono">22:00 - 05:00</span>
+                  <span class="schedule-class">24/7 Night Iron Access</span>
+                  <span class="schedule-coach">Biometric Entry</span>
+                  <span class="schedule-spots mono">OPEN 24/7</span>
+                  <button
+                    class="btn btn-outline"
+                    type="button"
+                    data-book-session="Raj Nagar Extension, Ghaziabad"
+                    aria-label="Reserve 24/7 Night Iron Access from 22:00 to 05:00"
+                  >
+                    Reserve
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -333,7 +505,7 @@
 
           <div class="billing-toggle" role="group" aria-label="Billing cycle">
             <button
-              class="billing-btn is-active"
+              class="billing-btn"
               type="button"
               data-billing="monthly"
               aria-pressed="true"
@@ -357,7 +529,7 @@
               <p class="tier-tag mono">TIER 01</p>
               <h3>District Base</h3>
               <p class="tier-desc">
-                Full open-floor strength and turf access at your home Delhi club.
+                Full open-floor strength and turf access at your home Delhi NCR club.
               </p>
             </div>
             <div class="tier-price">
@@ -454,7 +626,7 @@
           </p>
         </div>
         <button class="btn btn-primary btn-lg" type="button" data-open-modal="trial">
-          Reserve Your Pass &rarr;
+          Reserve Your Pass <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
     </section>
@@ -503,27 +675,29 @@
     </div>
   </footer>
 
-  <!-- TRIAL BOOKING MODAL -->
-  <div class="modal-backdrop" hidden data-modal-backdrop>
-    <div
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-      tabindex="-1"
-    >
+  <!-- TRIAL BOOKING MODAL (Native <dialog> with closedby="any" & top-layer transitions) -->
+  <dialog
+    class="modal"
+    id="trial-dialog"
+    closedby="any"
+    aria-labelledby="modal-title"
+    data-trial-dialog
+  >
+    <div class="modal-inner">
       <div class="modal-header">
         <div>
           <p class="eyebrow mono">3-DAY COMPLIMENTARY ACCESS</p>
-          <h2 id="modal-title">BOOK YOUR TRIAL PASS</h2>
+          <h1 id="modal-title" class="modal-title">BOOK YOUR TRIAL PASS</h1>
         </div>
         <button
           class="modal-close"
           type="button"
-          aria-label="Close modal"
+          aria-label="Close dialog"
+          commandfor="trial-dialog"
+          command="close"
           data-close-modal
         >
-          &times;
+          <span aria-hidden="true">&times;</span>
         </button>
       </div>
 
@@ -534,20 +708,38 @@
             id="trial-name"
             name="name"
             type="text"
+            autocomplete="name"
+            enterkeyhint="next"
+            minlength="2"
             placeholder="e.g. Kabir Malhotra"
+            data-error="trial-name-error"
+            autofocus
             required
           />
+          <div id="trial-name-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Please enter your full name (at least 2 characters).
+          </div>
         </div>
 
         <div class="form-field">
           <label for="trial-phone">WhatsApp / Mobile (+91)</label>
+          <span id="trial-phone-hint" class="field-hint">10-digit mobile number or +91 format</span>
           <input
             id="trial-phone"
             name="phone"
             type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            enterkeyhint="done"
+            pattern="[\d\s+\-()]{8,20}"
             placeholder="+91 98100 00000"
+            aria-describedby="trial-phone-hint"
+            data-error="trial-phone-error"
             required
           />
+          <div id="trial-phone-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Enter a valid mobile number (8&ndash;20 digits).
+          </div>
         </div>
 
         <div class="form-row">
@@ -577,14 +769,20 @@
 
       <div class="modal-success" hidden data-modal-success>
         <p class="eyebrow mono">PASS ISSUED</p>
-        <h3>YOU&rsquo;RE ON THE FLOOR.</h3>
+        <h2 tabindex="-1" data-success-heading>YOU&rsquo;RE ON THE FLOOR.</h2>
         <p data-success-summary></p>
-        <button class="btn btn-outline btn-full" type="button" data-close-modal>
+        <button
+          class="btn btn-outline btn-full"
+          type="button"
+          commandfor="trial-dialog"
+          command="close"
+          data-close-modal
+        >
           Done
         </button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <script src="../app.js" defer></script>
 </body>

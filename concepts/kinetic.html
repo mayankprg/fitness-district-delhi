@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="text-scale" content="scale" />
   <title>Fitness District — Midnight Kinetic 24/7 | Raj Nagar Extension, Ghaziabad</title>
+  <meta
+    name="description"
+    content="Train any hour at Fitness District in Raj Nagar Extension, Ghaziabad: 5,000 sq. ft. 24/7 performance floor, gender-specific steam &amp; hot/cold showers, and free coffee."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,54 +20,372 @@
     :root {
       --bg: oklch(0.14 0.02 255);
       --panel: oklch(0.19 0.024 255);
-      --border: oklch(0.29 0.025 255);
+      --panel-hover: oklch(0.23 0.026 255);
+      --border: oklch(0.31 0.025 255);
+      --border-strong: oklch(0.42 0.03 255);
       --ink: oklch(0.97 0.005 255);
-      --muted: oklch(0.73 0.015 255);
+      --muted: oklch(0.75 0.015 255);
       --volt: oklch(0.86 0.21 128);
+      --volt-hover: oklch(0.90 0.21 128);
       --volt-ink: oklch(0.14 0.02 255);
+      --error-ink: oklch(0.76 0.17 25);
+      --valid-ink: oklch(0.80 0.18 145);
       --font-display: "Barlow Condensed", sans-serif;
       --font-sans: "Inter", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", monospace;
+      color-scheme: dark;
+      accent-color: var(--volt);
+      scrollbar-gutter: stable;
     }
-    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body, header, main, footer, section, article, aside, nav, figure, figcaption,
+    div, span, p, h1, h2, h3, ul, ol, li, form, dialog, button, input, select, a, img {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
       line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
-    .mono { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
 
-    header {
-      border-bottom: 1px solid var(--border);
-      background: oklch(0.14 0.02 255 / 0.9);
+    img {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :where(a:any-link, button, input, select, [tabindex]):focus-visible {
+      outline: 2px solid var(--volt);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-inline-start: -9999px;
+      inset-block-start: 0;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background: var(--volt);
+      color: var(--volt-ink);
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    .skip-link:focus {
+      inset-inline-start: 1rem;
+      inset-block-start: 1rem;
+    }
+
+    .container {
+      inline-size: min(100% - 2rem, 1200px);
+      margin-inline: auto;
+      container: layout-container / inline-size;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header & Content-Driven Responsive Popover Navigation */
+    .site-header {
+      border-block-end: 1px solid var(--border);
+      background: oklch(0.14 0.02 255 / 0.92);
       backdrop-filter: blur(10px);
       position: sticky;
-      top: 0;
+      inset-block-start: 0;
       z-index: 40;
     }
-    .nav { display: flex; justify-content: space-between; align-items: center; min-height: 4.25rem; }
-    .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; }
-    .logo span { color: var(--volt); }
-    .nav-links { display: flex; gap: 1.75rem; font-size: 0.9rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--volt); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 0.7rem 1.35rem; font-weight: 700; font-size: 0.88rem;
-      border-radius: 4px; border: 1px solid transparent; cursor: pointer;
-    }
-    .btn-volt { background: var(--volt); color: var(--volt-ink); }
-    .btn-ghost { border-color: var(--border); color: var(--ink); }
 
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-block-size: 4.35rem;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: var(--volt);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      anchor-name: --kinetic-menu-btn;
+    }
+
+    .menu-button:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    .menu-icon {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      inline-size: 1rem;
+    }
+
+    .menu-icon span {
+      display: block;
+      inline-size: 100%;
+      block-size: 2px;
+      background: currentColor;
+    }
+
+    .site-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0.65rem;
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.6rem;
+      inset-block-start: anchor(--kinetic-menu-btn bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(82dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      box-shadow: 0 18px 45px oklch(0.06 0.02 255 / 0.6);
+      opacity: 0;
+      transition-property: opacity, translate, display, overlay;
+      transition-duration: 0.2s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-menu {
+        translate: 0 -6px;
+      }
+    }
+
+    .site-menu:is(:popover-open, .\:popover-open) {
+      display: grid;
+      gap: 0.25rem;
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+
+        @media (prefers-reduced-motion: no-preference) {
+          translate: 0 -6px;
+        }
+      }
+    }
+
+    @supports not selector(:popover-open) {
+      .site-menu[popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .site-menu a:hover {
+      background: var(--panel-hover);
+      color: var(--volt);
+    }
+
+    .site-menu-cta {
+      margin-block-start: 0.35rem;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      translate: none;
+    }
+
+    .site-header.is-wide .site-menu a {
+      min-block-size: auto;
+      padding: 0.35rem 0;
+      color: var(--muted);
+    }
+
+    .site-header.is-wide .site-menu a:hover {
+      background: transparent;
+      color: var(--volt);
+    }
+
+    .site-header.is-wide .site-menu-cta {
+      display: none;
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 0.7rem 1.35rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-sm {
+      min-block-size: 40px;
+      padding: 0.5rem 1.05rem;
+    }
+
+    .btn-full {
+      inline-size: 100%;
+    }
+
+    .btn-volt {
+      background: var(--volt);
+      color: var(--volt-ink);
+    }
+
+    .btn-volt:hover {
+      background: var(--volt-hover);
+    }
+
+    .btn-ghost {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    /* Hero */
     .hero {
       padding-block: clamp(3rem, 6vw, 5rem);
       background: radial-gradient(circle at 80% 20%, oklch(0.26 0.06 255 / 0.45), transparent 55%);
     }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-inline-size: 0;
+    }
+
     .badge {
       display: inline-block;
       padding: 0.35rem 0.75rem;
@@ -69,81 +393,487 @@
       color: var(--volt);
       border: 1px solid oklch(0.86 0.21 128 / 0.35);
       border-radius: 4px;
-      margin-bottom: 1rem;
+      margin-block-end: 1rem;
     }
-    h1, h2, h3 { font-family: var(--font-display); margin: 0; text-transform: uppercase; line-height: 0.98; }
-    h1 { font-size: clamp(3rem, 6.2vw, 5.1rem); font-weight: 800; margin-bottom: 1.1rem; }
-    h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; }
-    .lead { color: var(--muted); max-width: 52ch; font-size: 1.05rem; margin-bottom: 1.75rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.25rem; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-transform: uppercase;
+      line-height: 0.98;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 1.4rem + 4vw, 5.1rem);
+      font-weight: 800;
+      margin-block-end: 1.1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 1.25rem + 2.4vw, 3.2rem);
+      font-weight: 800;
+    }
+
+    p, li {
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-inline-size: 52ch;
+      font-size: 1.05rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-block-end: 2.25rem;
+    }
 
     .kpi-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1rem;
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
+      border-block-start: 1px solid var(--border);
+      padding-block-start: 1.5rem;
     }
-    .kpi strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--volt); display: block; line-height: 1; }
-    .kpi span { font-size: 0.74rem; color: var(--muted); }
+
+    .kpi strong {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--volt);
+      display: block;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
 
     .hero-card {
+      margin: 0;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
     }
-    .hero-card img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; }
-    .hero-card-bar {
-      display: flex; justify-content: space-between; padding: 0.85rem 1rem;
-      border-top: 1px solid var(--border); color: var(--muted);
+
+    .hero-card img {
+      inline-size: 100%;
+      aspect-ratio: 4 / 3.2;
+      object-fit: cover;
     }
 
-    .section { padding-block: clamp(3.5rem, 6vw, 5rem); border-top: 1px solid var(--border); }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .hero-card-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.85rem 1rem;
+      border-block-start: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .section {
+      padding-block: clamp(3.5rem, 6vw, 5rem);
+      border-block-start: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      color: var(--volt);
+      margin: 0 0 0.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-block-start: 2rem;
+    }
+
     .box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 1.5rem;
+      min-inline-size: 0;
     }
-    .box-num { color: var(--volt); margin-bottom: 0.75rem; display: block; }
-    .box h3 { font-size: 1.45rem; margin-bottom: 0.5rem; }
-    .box p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
-    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .box-num {
+      color: var(--volt);
+      margin-block-end: 0.75rem;
+      display: block;
+    }
+
+    .box h3 {
+      font-size: 1.45rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr auto;
+      gap: 1.25rem;
+      margin-block-start: 2rem;
+    }
+
     .tier {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem;
-      display: flex; flex-direction: column; gap: 1rem;
+      grid-row: span 4;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: subgrid;
+      gap: 1rem;
+      min-inline-size: 0;
     }
-    .tier.hot { border-color: var(--volt); }
-    .tier-price { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--volt); }
-    .tier ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
-    footer { border-top: 1px solid var(--border); padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
-    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .tier h3 {
+      font-size: 1.65rem;
+    }
+
+    .tier.hot {
+      border-color: var(--volt);
+    }
+
+    .tier-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--volt);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-period {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tier ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Native <dialog> Trial Modal */
+    dialog.trial-modal {
+      inline-size: min(100% - 2rem, 480px);
+      max-inline-size: none;
+      max-block-size: calc(100dvh - 2rem);
+      margin: auto;
+      padding: 0;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow-y: auto;
+      opacity: 0;
+      transition-property: opacity, transform, display, overlay;
+      transition-duration: 0.22s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.trial-modal {
+        transform: translateY(10px) scale(0.97);
+      }
+    }
+
+    dialog.trial-modal:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.trial-modal::backdrop {
+      background: oklch(0.06 0.02 255 / 0);
+      backdrop-filter: blur(0px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+      transition-property: background-color, backdrop-filter, display, overlay;
+      transition-duration: 0.22s;
+      transition-timing-function: ease-out;
+      transition-behavior: allow-discrete;
+    }
+
+    dialog.trial-modal[open]:where(:not([data-closing])) {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+
+        @starting-style {
+          transform: translateY(10px) scale(0.97);
+        }
+      }
+    }
+
+    dialog.trial-modal[open]:where(:not([data-closing]))::backdrop {
+      background: oklch(0.06 0.02 255 / 0.78);
+      backdrop-filter: blur(6px);
+
+      @starting-style {
+        background: oklch(0.06 0.02 255 / 0);
+        backdrop-filter: blur(0px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog.trial-modal,
+      dialog.trial-modal::backdrop,
+      .site-menu {
+        transition-duration: 0.1s;
+      }
+    }
+
+    .modal-inner {
+      padding: clamp(1.35rem, 4vw, 2rem);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-block-end: 1.35rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .modal-close {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    .trial-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .form-field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select {
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding: 0.7rem 0.85rem;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      font-size: max(1rem, 1em);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.82rem;
+      color: var(--error-ink);
+      font-weight: 500;
+    }
+
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--error-ink);
+    }
+
+    :is(input, select):is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+      display: block;
+    }
+
+    :is(input, select):is(:user-valid, .user-valid-fallback) {
+      border-color: var(--valid-ink);
+    }
+
+    .modal-success h2 {
+      font-size: 1.75rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .modal-success p {
+      color: var(--muted);
+      margin-block-end: 1.35rem;
+    }
+
+    /* Container-Aware Adaptation */
+    @container layout-container (inline-size < 900px) {
+      .hero-grid,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .tiers {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .tier {
+        grid-row: auto;
+        grid-template-rows: auto;
+      }
+
+      .kpi-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @container layout-container (inline-size < 360px) {
+      .kpi-bar {
+        grid-template-columns: 1fr;
+      }
+    }
 
     @media (max-width: 920px) {
-      .hero-grid, .grid-4, .tiers { grid-template-columns: 1fr; }
-      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
+      .hero-grid,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .tiers {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .tier {
+        grid-row: auto;
+        grid-template-rows: auto;
+      }
+
+      .kpi-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-actions .btn-volt {
+        display: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .tier.hot,
+      dialog.trial-modal,
+      .site-menu {
+        border: 2px solid CanvasText;
+      }
+      .btn-volt {
+        border: 2px solid ButtonText;
+      }
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">FITNESS<span>DISTRICT</span></a>
-      <nav class="nav-links">
-        <a href="#zones">5,000 Sq. Ft.</a>
-        <a href="#recovery">Steam &amp; Showers</a>
-        <a href="#plans">24/7 Plans</a>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Fitness District Home">FITNESS<span>DISTRICT</span></a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="kinetic-menu"
+          popovertargetaction="toggle"
+          aria-controls="kinetic-menu"
+          aria-expanded="false"
+        >
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+          <span>Menu</span>
+        </button>
+
+        <ul id="kinetic-menu" class="site-menu" popover="auto">
+          <li><a href="#zones">5,000 Sq. Ft.</a></li>
+          <li><a href="#recovery">Steam &amp; Showers</a></li>
+          <li><a href="#plans">24/7 Plans</a></li>
+          <li class="site-menu-cta">
+            <button type="button" class="btn btn-volt btn-full" data-open-modal="trial" data-tier="3-Day Pass">
+              JOIN 24/7
+            </button>
+          </li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-volt btn-sm" data-open-modal="trial" data-tier="3-Day Pass">
+            JOIN 24/7
+          </button>
+        </div>
       </nav>
-      <a href="#plans" class="btn btn-volt">JOIN 24/7</a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -155,7 +885,9 @@
             and complimentary coffee on tap.
           </p>
           <div class="cta-row">
-            <a href="#plans" class="btn btn-volt">ACTIVATE 3-DAY PASS</a>
+            <button type="button" class="btn btn-volt" data-open-modal="trial" data-tier="3-Day Pass">
+              ACTIVATE 3-DAY PASS
+            </button>
             <a href="#zones" class="btn btn-ghost">VIEW FACILITIES</a>
           </div>
           <div class="kpi-bar mono">
@@ -165,80 +897,93 @@
             <div class="kpi"><strong>FREE</strong><span>COFFEE BAR</span></div>
           </div>
         </div>
-        <div class="hero-card">
-          <img src="../assets/hero-gym.jpg" alt="Fitness District 24/7 strength floor in Raj Nagar Extension" />
-          <div class="hero-card-bar mono">
+        <figure class="hero-card">
+          <img
+            src="../assets/hero-gym.jpg"
+            alt="Fitness District 24/7 strength floor in Raj Nagar Extension"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption class="hero-card-bar mono">
             <span>RAJ NAGAR EXT. GHAZIABAD</span>
             <span>24/7 BIOMETRIC ACCESS</span>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section" id="zones">
       <div class="container">
-        <p class="mono" style="color:var(--volt);margin-bottom:0.5rem;">CLUB SPECIFICATIONS</p>
+        <p class="mono section-eyebrow">CLUB SPECIFICATIONS</p>
         <h2>BUILT FOR 24/7 PERFORMANCE</h2>
         <div class="grid-4">
-          <div class="box">
+          <article class="box">
             <span class="box-num mono">01 / FLOOR</span>
             <h3>5,000 Sq. Ft. Arena</h3>
             <p>Olympic lifting platforms, calibrated plates, turf sled lane, and conditioning ergs.</p>
-          </div>
-          <div class="box">
+          </article>
+          <article class="box">
             <span class="box-num mono">02 / HOURS</span>
             <h3>Open 24/7 / 365</h3>
             <p>Train at 5 AM, 3 PM, or 2 AM with seamless biometric entry and full power backup.</p>
-          </div>
-          <div class="box" id="recovery">
+          </article>
+          <article class="box" id="recovery">
             <span class="box-num mono">03 / RECOVERY</span>
             <h3>Separate Steam &amp; Showers</h3>
             <p>Gender-specific men&rsquo;s &amp; women&rsquo;s steam rooms plus hot &amp; cold shower suites.</p>
-          </div>
-          <div class="box">
+          </article>
+          <article class="box">
             <span class="box-num mono">04 / FUEL</span>
             <h3>Free Coffee Bar</h3>
             <p>Complimentary hot espresso, Americano, and cold brew for every member, every visit.</p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section" id="plans">
       <div class="container">
-        <p class="mono" style="color:var(--volt);margin-bottom:0.5rem;">MEMBERSHIPS</p>
+        <p class="mono section-eyebrow">MEMBERSHIPS</p>
         <h2>PICK YOUR 24/7 ACCESS</h2>
         <div class="tiers">
-          <div class="tier">
+          <article class="tier">
             <h3>Base 24/7</h3>
-            <div class="tier-price">₹4,999<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <div class="tier-price">₹4,999<span class="tier-period">/MO</span></div>
             <ul>
               <li>24/7 access &mdash; 5,000 sq. ft. floor</li>
               <li>Separate steam &amp; hot/cold showers</li>
               <li>Free coffee bar access</li>
             </ul>
-            <a href="#" class="btn btn-ghost">START TRIAL</a>
-          </div>
-          <div class="tier hot">
+            <button type="button" class="btn btn-ghost" data-open-modal="trial" data-tier="Base 24/7">
+              START TRIAL
+            </button>
+          </article>
+          <article class="tier hot">
             <h3>All-Access Pro</h3>
-            <div class="tier-price">₹7,499<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <div class="tier-price">₹7,499<span class="tier-period">/MO</span></div>
             <ul>
               <li>Everything in Base 24/7</li>
               <li>Unlimited coached Hyrox &amp; Barbell</li>
               <li>Priority batch booking &amp; InBody scans</li>
             </ul>
-            <a href="#" class="btn btn-volt">CLAIM 3-DAY PASS</a>
-          </div>
-          <div class="tier">
+            <button type="button" class="btn btn-volt" data-open-modal="trial" data-tier="All-Access Pro">
+              CLAIM 3-DAY PASS
+            </button>
+          </article>
+          <article class="tier">
             <h3>Founders Elite</h3>
-            <div class="tier-price">₹12,999<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <div class="tier-price">₹12,999<span class="tier-period">/MO</span></div>
             <ul>
               <li>Everything in All-Access Pro</li>
               <li>4x 1-on-1 personal coaching sessions</li>
               <li>Private locker &amp; kit laundry</li>
             </ul>
-            <a href="#" class="btn btn-ghost">BOOK TOUR</a>
-          </div>
+            <button type="button" class="btn btn-ghost" data-open-modal="trial" data-tier="Founders Elite">
+              BOOK TOUR
+            </button>
+          </article>
         </div>
       </div>
     </section>
@@ -250,5 +995,349 @@
       <span>OPEN 24/7 &middot; 5,000 SQ. FT. &middot; STEAM &amp; HOT/COLD SHOWERS &middot; FREE COFFEE</span>
     </div>
   </footer>
+
+  <!-- TRIAL BOOKING MODAL -->
+  <dialog
+    class="trial-modal"
+    id="kinetic-trial-dialog"
+    closedby="any"
+    aria-labelledby="kinetic-modal-title"
+    data-trial-dialog
+  >
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <p class="mono section-eyebrow">24/7 FLOOR ACCESS</p>
+          <h1 id="kinetic-modal-title" class="modal-title">ACTIVATE YOUR PASS</h1>
+        </div>
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Close dialog"
+          commandfor="kinetic-trial-dialog"
+          command="close"
+          data-close-modal
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form class="trial-form" data-trial-form>
+        <div class="form-field">
+          <label for="kinetic-name">Full Name</label>
+          <input
+            id="kinetic-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            enterkeyhint="next"
+            minlength="2"
+            placeholder="e.g. Rohan Verma"
+            data-error="kinetic-name-error"
+            autofocus
+            required
+          />
+          <div id="kinetic-name-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Please enter your full name (at least 2 characters).
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="kinetic-phone">WhatsApp / Mobile (+91)</label>
+          <span id="kinetic-phone-hint" class="field-hint">10-digit mobile number or +91 format</span>
+          <input
+            id="kinetic-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            inputmode="tel"
+            enterkeyhint="done"
+            pattern="[\d\s+\-()]{8,20}"
+            placeholder="+91 98100 00000"
+            aria-describedby="kinetic-phone-hint"
+            data-error="kinetic-phone-error"
+            required
+          />
+          <div id="kinetic-phone-error" class="field-error">
+            <span role="img" aria-label="Error">!</span> Enter a valid mobile number (8&ndash;20 digits).
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="kinetic-slot">Preferred Training Window (24/7)</label>
+          <select id="kinetic-slot" name="slot">
+            <option value="Early Shift (05:00 - 09:00)">Early Shift (05:00 &ndash; 09:00)</option>
+            <option value="Day Shift (10:00 - 16:00)">Day Shift (10:00 &ndash; 16:00)</option>
+            <option value="Prime Evening (17:00 - 22:00)">Prime Evening (17:00 &ndash; 22:00)</option>
+            <option value="Midnight Iron (22:00 - 05:00)">Midnight Iron (22:00 &ndash; 05:00)</option>
+          </select>
+        </div>
+
+        <input type="hidden" name="tier" value="3-Day Pass" data-tier-input />
+
+        <button type="submit" class="btn btn-volt btn-full">
+          LOCK IN 3-DAY PASS
+        </button>
+      </form>
+
+      <div class="modal-success" hidden data-modal-success>
+        <p class="mono section-eyebrow">ACCESS GRANTED</p>
+        <h2 tabindex="-1" data-success-heading>YOU&rsquo;RE CLEARED FOR ENTRY.</h2>
+        <p data-success-summary></p>
+        <button
+          type="button"
+          class="btn btn-ghost btn-full"
+          commandfor="kinetic-trial-dialog"
+          command="close"
+          data-close-modal
+        >
+          DONE
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+    }
+  </script>
+  <script>
+    (() => {
+      const header = document.querySelector("[data-header]");
+      const inner = header?.querySelector(".header-inner");
+      const menuBtn = header?.querySelector(".menu-button");
+      const menu = document.getElementById("kinetic-menu");
+
+      if (header && inner && menuBtn && menu) {
+        let lastWidth = 0;
+        const isMenuOpen = () => {
+          try {
+            return menu.matches(":popover-open");
+          } catch {
+            return menu.classList.contains(":popover-open");
+          }
+        };
+
+        const updateNavLayout = (force = false) => {
+          const isWide = header.classList.contains("is-wide");
+          const currentWidth = header.clientWidth;
+          if (!force && !isWide && currentWidth <= lastWidth) return;
+          lastWidth = currentWidth;
+
+          const wasOpen = !isWide && isMenuOpen();
+          header.classList.add("is-measuring");
+          header.classList.add("is-wide");
+          menu.removeAttribute("popover");
+
+          const fitsInline = inner.scrollWidth <= inner.clientWidth;
+          header.classList.toggle("is-wide", fitsInline);
+
+          if (!fitsInline) {
+            menu.setAttribute("popover", "auto");
+            if (wasOpen) {
+              try { menu.showPopover(); } catch {}
+            }
+          }
+
+          menuBtn.setAttribute("aria-expanded", String(!fitsInline && isMenuOpen()));
+          requestAnimationFrame(() => header.classList.remove("is-measuring"));
+        };
+
+        menu.addEventListener("toggle", (event) => {
+          menuBtn.setAttribute("aria-expanded", String(event.newState === "open"));
+        });
+
+        menu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            if (!header.classList.contains("is-wide")) {
+              try { menu.hidePopover(); } catch {}
+            }
+          });
+        });
+
+        const ro = new ResizeObserver(() => updateNavLayout());
+        ro.observe(header);
+        ro.observe(menu);
+        document.fonts?.ready?.then(() => updateNavLayout(true));
+        updateNavLayout(true);
+      }
+
+      // Accessible Validation + Native Dialog Modal
+      const dialog = document.querySelector("[data-trial-dialog]");
+      const form = document.querySelector("[data-trial-form]");
+      const successBox = document.querySelector("[data-modal-success]");
+      const successHeading = document.querySelector("[data-success-heading]");
+      const summaryEl = document.querySelector("[data-success-summary]");
+      const tierInput = document.querySelector("[data-tier-input]");
+      if (!dialog || !form || !successBox || !summaryEl) return;
+
+      const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let canDisplayCache;
+      const canTransitionDisplay = () => {
+        if (canDisplayCache !== undefined) return canDisplayCache;
+        if (!window.CSS?.supports?.("transition-behavior", "allow-discrete")) return (canDisplayCache = false);
+        const probe = document.createElement("div");
+        probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = "none";
+        canDisplayCache = getComputedStyle(probe).display === "block";
+        probe.remove();
+        return canDisplayCache;
+      };
+      const supportsTopLayerExit = () => Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+
+      async function closeDialog() {
+        if (!dialog.open) return;
+        if (!supportsTopLayerExit() && !reducedMotion()) {
+          dialog.setAttribute("data-closing", "");
+          const anims = dialog.getAnimations({ subtree: true });
+          if (anims.length) {
+            await Promise.race([Promise.allSettled(anims.map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]);
+          }
+          if (!dialog.hasAttribute("data-closing")) return;
+          dialog.removeAttribute("data-closing");
+        }
+        dialog.close();
+      }
+
+      function openModal(tier) {
+        if (menu && !header?.classList.contains("is-wide")) {
+          try {
+            if (menu.matches(":popover-open")) menu.hidePopover();
+          } catch {}
+        }
+        dialog.removeAttribute("data-closing");
+        form.hidden = false;
+        successBox.hidden = true;
+        form.reset();
+        if (tierInput && tier) tierInput.value = tier;
+        if (!dialog.open) dialog.showModal();
+      }
+
+      document.querySelectorAll("[data-open-modal='trial']").forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.tier));
+      });
+
+      dialog.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (!supportsTopLayerExit() || !("commandForElement" in HTMLButtonElement.prototype)) {
+            e.preventDefault();
+            closeDialog();
+          }
+        });
+      });
+
+      dialog.addEventListener("cancel", (e) => {
+        if (!supportsTopLayerExit() && !reducedMotion()) {
+          e.preventDefault();
+          closeDialog();
+        }
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) closeDialog(); });
+      }
+
+      // Accessible validation sync (:user-invalid + aria-invalid + polite live region)
+      const announcer = document.createElement("div");
+      announcer.setAttribute("aria-live", "polite");
+      announcer.classList.add("visually-hidden");
+      document.body.append(announcer);
+      const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
+      const dirty = new WeakMap();
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+      let timer;
+
+      const linkError = (el, shown) => {
+        const id = el.dataset.error;
+        if (!id) return;
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== id);
+        if (shown) ids.push(id);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      };
+
+      const syncField = (el, announce = false) => {
+        if (!el.matches?.("input, select")) return;
+        const state = dirty.get(el);
+        const invalid = supportsUserInvalid
+          ? el.matches(":user-invalid")
+          : Boolean(state?.interacted && state?.blurred && !el.validity.valid);
+
+        if (!supportsUserInvalid) {
+          const show = Boolean(state?.interacted && state?.blurred);
+          el.classList.toggle("user-invalid-fallback", show && !el.validity.valid);
+          el.classList.toggle("user-valid-fallback", show && el.validity.valid);
+        }
+
+        if (invalid) {
+          if (announce && !announced.has(el)) {
+            const err = document.getElementById(el.dataset.error);
+            if (err) {
+              clearTimeout(timer);
+              announcer.textContent = "";
+              timer = setTimeout(() => { announcer.textContent = err.textContent.trim(); }, 500);
+            }
+            announced.add(el);
+          }
+          el.setAttribute("aria-invalid", "true");
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute("aria-invalid") !== "true") {
+          el.setAttribute("aria-invalid", "false");
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+        }
+      };
+
+      form.querySelectorAll("input, select").forEach((el) => syncField(el));
+      form.addEventListener("blur", (e) => {
+        const s = dirty.get(e.target) || { interacted: false, blurred: false };
+        s.blurred = true;
+        dirty.set(e.target, s);
+        syncField(e.target, true);
+      }, true);
+      form.addEventListener("input", (e) => {
+        const s = dirty.get(e.target) || { interacted: false, blurred: false };
+        s.interacted = true;
+        dirty.set(e.target, s);
+        if (e.target.hasAttribute("aria-invalid")) syncField(e.target);
+      });
+      form.addEventListener("invalid", (e) => {
+        dirty.set(e.target, { interacted: true, blurred: true });
+        announced.add(e.target);
+        syncField(e.target);
+      }, true);
+      form.addEventListener("reset", () => {
+        setTimeout(() => [...form.elements].forEach((el) => {
+          dirty.delete(el);
+          el.classList?.remove("user-invalid-fallback", "user-valid-fallback");
+          syncField(el);
+        }));
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const tier = String(data.get("tier") || "3-Day Pass");
+        const slot = String(data.get("slot") || "");
+        summaryEl.textContent = `${name}, your ${tier} biometric pass for Raj Nagar Extension (${slot}) is locked in. Check WhatsApp for your QR key.`;
+        form.hidden = true;
+        successBox.hidden = false;
+        successHeading?.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
