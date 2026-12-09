@@ -304,10 +304,17 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ============ HERO INTERACTIVE STORY CANVAS ============ */
-    .hero-stage {
+    /* ============ HERO STICKY SCROLLYTELLING STAGE ============ */
+    .hero-scroll-track {
       position: relative;
-      height: clamp(540px, calc(100vh - 75px), 860px);
+      height: 360vh;
+      background: #05070b;
+    }
+
+    .hero-stage {
+      position: sticky;
+      top: 75px;
+      height: calc(100vh - 75px);
       min-height: 520px;
       overflow: hidden;
       background:
@@ -317,6 +324,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .hero-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #ffdb17, #ff3278);
+      z-index: 20;
+      transition: width 80ms linear;
     }
 
     .hero-slide {
@@ -342,7 +360,9 @@
       height: 100%;
       object-fit: cover;
       filter: brightness(0.76) contrast(1.06);
-      transform: scale(1.02);
+      transform: scale(var(--zoom, 1.02));
+      will-change: transform;
+      transition: transform 120ms ease-out;
     }
 
     .hero-scrim {
@@ -359,6 +379,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: scale(var(--zoom, 1));
+      will-change: transform;
+      transition: transform 120ms ease-out;
     }
 
     .hero-center {
@@ -1370,8 +1393,10 @@
     </nav>
   </div>
 
-  <!-- B. INTERACTIVE HERO STORY STAGE -->
-  <section class="hero-stage" id="top">
+  <!-- B. STICKY SCROLLYTELLING HERO STAGE -->
+  <div class="hero-scroll-track" id="top" data-hero-track>
+  <section class="hero-stage">
+    <div class="hero-progress-bar" data-hero-progress></div>
     <!-- Slide 1: Isometric City Map & DISTRICT PASS (Matches Cultpass Hero Map) -->
     <div class="hero-slide is-active" data-slide="0">
       <svg class="hero-map-svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1493,6 +1518,7 @@
       <button class="story-pill" type="button" data-slide-btn="3">Free Coffee</button>
     </div>
   </section>
+  </div>
 
   <!-- MID-PAGE NAVY BACKDROP -->
   <div class="navy-backdrop">
@@ -1925,20 +1951,51 @@
   </div>
 
   <script>
-    // Hero interactive story slides
+    // Sticky Scrollytelling + Z-Axis Zoom + Story Pill Sync
+    const heroTrack = document.querySelector("[data-hero-track]");
+    const heroProgress = document.querySelector("[data-hero-progress]");
     const slides = document.querySelectorAll("[data-slide]");
     const slideBtns = document.querySelectorAll("[data-slide-btn]");
-    let activeSlide = 0;
+    const totalSlides = slides.length;
 
-    function showSlide(index) {
-      activeSlide = index;
-      slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
-      slideBtns.forEach((b, i) => b.classList.toggle("is-active", i === index));
+    function applyScrollStory() {
+      if (!heroTrack || !totalSlides) return;
+      const rect = heroTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+      const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
+      const progress = scrolled / scrollable;
+
+      if (heroProgress) {
+        heroProgress.style.width = `${(progress * 100).toFixed(1)}%`;
+      }
+
+      const rawIdx = progress * totalSlides;
+      const activeIdx = Math.min(totalSlides - 1, Math.floor(rawIdx));
+      const localProgress = rawIdx - activeIdx;
+      const zoom = (1 + localProgress * 0.14).toFixed(3);
+
+      slides.forEach((s, i) => {
+        const isActive = i === activeIdx;
+        s.classList.toggle("is-active", isActive);
+        if (isActive) {
+          s.style.setProperty("--zoom", zoom);
+        }
+      });
+
+      slideBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
     }
+
+    window.addEventListener("scroll", applyScrollStory, { passive: true });
+    window.addEventListener("resize", applyScrollStory, { passive: true });
+    applyScrollStory();
 
     slideBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        showSlide(Number(btn.dataset.slideBtn));
+        const idx = Number(btn.dataset.slideBtn);
+        if (!heroTrack) return;
+        const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+        const targetY = heroTrack.offsetTop + ((idx + 0.15) / totalSlides) * scrollable;
+        window.scrollTo({ top: targetY, behavior: "smooth" });
       });
     });
 
