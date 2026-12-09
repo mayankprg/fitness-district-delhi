@@ -96,7 +96,7 @@
               <p class="hero-sub">${item.sub}</p>
             </div>
             <div class="spatial-card-bottom">
-              <button class="btn-cult-white" type="button" data-open-trial="${item.trialPlan}">
+              <button class="btn-fd-white" type="button" data-open-trial="${item.trialPlan}">
                 <span>${item.ctaLabel}</span>
               </button>
               <a class="btn-glass-ghost" href="#passes">VIEW PASSES</a>

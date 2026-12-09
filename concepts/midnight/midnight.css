@@ -76,7 +76,7 @@ button {
 }
 
 /* ============ FIXED / STICKY NAVBAR (75px) ============ */
-.cult-header {
+.fd-header {
   position: fixed;
   top: 0;
   left: 0;
@@ -616,8 +616,8 @@ button {
   gap: 0.85rem;
 }
 
-/* White pill CTA with yellow-to-pink coral text gradient (Cult signature) */
-.btn-cult-white {
+/* White pill CTA with yellow-to-pink coral text gradient (Fitness District signature) */
+.btn-fd-white {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -631,12 +631,12 @@ button {
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.btn-cult-white:hover {
+.btn-fd-white:hover {
   transform: translateY(-1px);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
-.btn-cult-white span {
+.btn-fd-white span {
   background: var(--cta-text-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -2276,7 +2276,7 @@ button {
 }
 
 /* ============ FOOTER (#05070A + TEAL/PURPLE AMBIENT GLOW) ============ */
-.cult-footer {
+.fd-footer {
   position: relative;
   background:
     radial-gradient(circle at 18% 85%, rgba(23, 54, 48, 0.48), transparent 46%),

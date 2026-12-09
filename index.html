@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="text-scale" content="scale" />
   <title>Fitness District — Client Website Concepts | Raj Nagar Extension, Ghaziabad</title>
+  <meta
+    name="description"
+    content="Interactive concept showcase comparing four website directions for Fitness District, a 5,000 sq. ft. 24/7 strength and recovery club in Raj Nagar Extension, Ghaziabad."
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,56 +20,93 @@
     :root {
       --bg: oklch(0.12 0.008 45);
       --panel: oklch(0.17 0.01 45);
-      --border: oklch(0.28 0.012 45);
+      --surface-hover: oklch(0.22 0.012 45);
+      --border: oklch(0.32 0.012 45);
       --ink: oklch(0.96 0.006 60);
-      --muted: oklch(0.70 0.01 55);
-      --accent: oklch(0.64 0.21 32);
-      --font-display: "Syne", sans-serif;
+      --muted: oklch(0.73 0.01 55);
+      --accent: oklch(0.67 0.20 32);
+      --accent-fill: oklch(0.51 0.20 32);
+      --accent-fill-hover: oklch(0.56 0.20 32);
+      --accent-ink: #ffffff;
+      --font-display: "Syne", system-ui, sans-serif;
       --font-sans: "DM Sans", system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", monospace;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      color-scheme: dark;
+      scrollbar-gutter: stable;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    html, body, header, main, section, div, span, nav, button, a, h1, iframe {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
+      min-block-size: 100dvh;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a:any-link, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: -9999px;
+      inset-inline-start: 1rem;
+      z-index: 200;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 1rem;
     }
 
     .shell {
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      min-block-size: 100dvh;
     }
 
     .topbar {
       position: sticky;
-      top: 0;
+      inset-block-start: 0;
       z-index: 50;
       background: oklch(0.12 0.008 45 / 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.25rem;
+      border-block-end: 1px solid var(--border);
+      padding-block: 0.75rem;
+      padding-inline: clamp(0.75rem, 2.5vw, 1.25rem);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem 1rem;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      min-inline-size: 0;
     }
 
     .brand-badge {
-      background: var(--accent);
-      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--accent-fill);
+      color: var(--accent-ink);
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 0.82rem;
@@ -71,18 +114,26 @@
       border-radius: 3px;
     }
 
+    .brand-heading {
+      min-inline-size: 0;
+    }
+
     .brand-title {
+      margin: 0;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: clamp(0.88rem, 0.8rem + 0.4vw, 1rem);
+      line-height: 1.2;
       letter-spacing: 0.02em;
+      text-wrap: balance;
     }
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       color: var(--muted);
       display: block;
+      margin-block-start: 0.15rem;
     }
 
     .controls {
@@ -90,48 +141,138 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+    }
+
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
     }
 
     .pill-group {
       display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 4px;
       padding: 2px;
       gap: 2px;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2rem;
+    }
+
+    .pill-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-group[data-tablist] {
+      --fade-size: 2rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .pill-group[data-tablist] {
+        animation: reveal-fade-start linear both, hide-fade-end linear both;
+        animation-timeline: scroll(self inline);
+        animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      }
+    }
+
+    @keyframes reveal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+
+    @keyframes hide-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+
+    .pill-group.more-start {
+      --fade-start: var(--fade-size);
+    }
+
+    .pill-group.more-end {
+      --fade-end: var(--fade-size);
     }
 
     .ctrl-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      white-space: nowrap;
       background: transparent;
       border: 0;
       color: var(--muted);
       font-family: var(--font-sans);
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.45rem 0.8rem;
+      min-block-size: 36px;
+      padding: 0.45rem 0.78rem;
       border-radius: 3px;
       cursor: pointer;
       transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .ctrl-btn:hover { color: var(--ink); }
-    .ctrl-btn.is-active {
-      background: var(--accent);
-      color: #fff;
+    .ctrl-btn:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
     }
 
-    .viewport-group[hidden] { display: none; }
+    .ctrl-btn:where([aria-selected="true"], [aria-pressed="true"]) {
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+    }
+
+    /* Non-color selection indicator for WCAG 1.4.1 and Forced Colors Mode */
+    .ctrl-btn:where([aria-selected="true"], [aria-pressed="true"])::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.5rem;
+      inset-block-end: 2px;
+      border-block-end: 2px solid currentColor;
+    }
+
+    .viewport-group[hidden] {
+      display: none;
+    }
+
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+    }
 
     /* ALL-4 GRID VIEW */
     .grid-stage {
-      padding: 1.25rem;
+      padding-block: 1.25rem;
+      padding-inline: clamp(0.5rem, 2vw, 1.25rem);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: clamp(0.85rem, 2vw, 1.25rem);
       flex: 1;
     }
 
-    .grid-stage[hidden] { display: none; }
+    .grid-stage[hidden] {
+      display: none;
+    }
 
     .concept-card {
       background: var(--panel);
@@ -140,13 +281,15 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: 76vh;
+      min-block-size: 74dvh;
+      min-inline-size: 0;
     }
 
     .concept-head {
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--border);
+      border-block-end: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
@@ -156,46 +299,63 @@
       display: flex;
       flex-direction: column;
       gap: 0.15rem;
+      min-inline-size: 0;
     }
 
     .concept-tag {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.7rem;
       color: var(--accent);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .concept-name {
+      margin: 0;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1rem;
+      line-height: 1.2;
     }
 
     .concept-actions {
       display: flex;
       gap: 0.4rem;
+      flex: none;
     }
 
     .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
       border: 1px solid var(--border);
       color: var(--ink);
-      font-size: 0.76rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.35rem 0.65rem;
+      min-block-size: 36px;
+      min-inline-size: 36px;
+      padding: 0.35rem 0.7rem;
       border-radius: 3px;
       text-decoration: none;
       cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
     }
 
     .mini-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .mini-btn[hidden] {
+      display: none;
     }
 
     .concept-frame {
-      width: 100%;
+      display: block;
+      inline-size: 100%;
       flex: 1;
       border: 0;
       background: #111;
@@ -207,24 +367,26 @@
       display: flex;
       justify-content: center;
       align-items: stretch;
-      padding: 1rem;
+      padding: clamp(0.5rem, 2vw, 1rem);
       background: oklch(0.09 0.005 45);
     }
 
-    .focus-stage[hidden] { display: none; }
+    .focus-stage[hidden] {
+      display: none;
+    }
 
     .focus-frame {
-      width: 100%;
-      min-height: calc(100vh - 6.5rem);
+      display: block;
+      inline-size: 100%;
+      min-block-size: calc(100dvh - 6.5rem);
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: #fff;
-      transition: width 220ms ease;
+      background: #111;
+      transition: inline-size 220ms ease;
     }
 
     .focus-frame.is-mobile {
-      width: 390px;
-      max-width: 100%;
+      inline-size: min(390px, 100%);
       border-radius: 18px;
       border-width: 6px;
     }
@@ -234,34 +396,66 @@
         grid-template-columns: 1fr;
       }
       .concept-card {
-        min-height: 68vh;
+        min-block-size: 68dvh;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .ctrl-btn:where([aria-selected="true"], [aria-pressed="true"]) {
+        outline: 2px solid Highlight;
+      }
+      .concept-card,
+      .mini-btn,
+      .pill-group {
+        border-color: CanvasText;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ctrl-btn,
+      .mini-btn,
+      .focus-frame {
+        transition: none;
+      }
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <div class="shell">
     <header class="topbar">
       <div class="brand-wrap">
-        <span class="brand-badge">FD</span>
-        <div>
-          <span class="brand-title">FITNESS DISTRICT &mdash; WEBSITE CONCEPTS</span>
+        <span class="brand-badge" aria-hidden="true">FD</span>
+        <div class="brand-heading">
+          <h1 class="brand-title">FITNESS DISTRICT &mdash; WEBSITE CONCEPTS</h1>
           <span class="brand-sub">RAJ NAGAR EXT., GHAZIABAD &middot; 5,000 SQ. FT. &middot; OPEN 24/7 &middot; STEAM &amp; SHOWERS &middot; FREE COFFEE</span>
         </div>
       </div>
 
       <div class="controls">
-        <div class="pill-group" role="tablist" aria-label="Website Concept View">
-          <button class="ctrl-btn is-active" type="button" data-view="all">All 4 Websites</button>
-          <button class="ctrl-btn" type="button" data-view="brutalist">01 Brutalist Iron</button>
-          <button class="ctrl-btn" type="button" data-view="daylight">02 Daylight Sanctuary</button>
-          <button class="ctrl-btn" type="button" data-view="kinetic">03 Midnight Kinetic</button>
-          <button class="ctrl-btn" type="button" data-view="cult">04 Cult Midnight</button>
+        <div
+          class="pill-group"
+          role="tablist"
+          focusgroup="tablist nomemory"
+          aria-label="Website Concept View"
+          data-tablist
+        >
+          <button class="ctrl-btn" id="tab-all" type="button" role="tab" aria-selected="true" tabindex="0" focusgroupstart data-view="all">All 4 Websites</button>
+          <button class="ctrl-btn" id="tab-brutalist" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="brutalist">01 Brutalist Iron</button>
+          <button class="ctrl-btn" id="tab-daylight" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="daylight">02 Daylight Sanctuary</button>
+          <button class="ctrl-btn" id="tab-kinetic" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="kinetic">03 Midnight Kinetic</button>
+          <button class="ctrl-btn" id="tab-midnight" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="midnight">04 Midnight Pass</button>
         </div>
 
-        <div class="pill-group viewport-group" hidden data-viewport-group>
-          <button class="ctrl-btn is-active" type="button" data-size="desktop">Desktop</button>
-          <button class="ctrl-btn" type="button" data-size="mobile">Mobile (390px)</button>
+        <div class="pill-group viewport-group" role="group" aria-label="Preview viewport size" hidden data-viewport-group>
+          <button class="ctrl-btn" type="button" aria-pressed="true" data-size="desktop">Desktop</button>
+          <button class="ctrl-btn" type="button" aria-pressed="false" data-size="mobile">Mobile (390px)</button>
         </div>
 
         <a class="mini-btn" href="concepts/brutalist.html" target="_blank" rel="noopener" hidden data-open-full>
@@ -270,69 +464,86 @@
       </div>
     </header>
 
-    <!-- ALL 4 IN 2x2 GRID ON ONE PAGE -->
-    <main class="grid-stage" data-grid-stage>
-      <section class="concept-card">
-        <div class="concept-head">
-          <div class="concept-meta">
-            <span class="concept-tag">CONCEPT 01 &middot; OBSIDIAN &amp; TERRACOTTA</span>
-            <span class="concept-name">Brutalist Iron Editorial</span>
+    <main id="main-content" class="stage-wrap">
+      <!-- ALL 4 IN 2x2 GRID ON ONE PAGE -->
+      <section
+        class="grid-stage"
+        id="panel-all"
+        role="tabpanel"
+        aria-labelledby="tab-all"
+        tabindex="0"
+        data-grid-stage
+      >
+        <article class="concept-card">
+          <div class="concept-head">
+            <div class="concept-meta">
+              <span class="concept-tag">CONCEPT 01 &middot; OBSIDIAN &amp; TERRACOTTA</span>
+              <h2 class="concept-name">Brutalist Iron Editorial</h2>
+            </div>
+            <div class="concept-actions">
+              <button class="mini-btn" type="button" data-focus="brutalist" aria-label="Expand Concept 01 Brutalist Iron Editorial">Expand</button>
+              <a class="mini-btn" href="concepts/brutalist.html" target="_blank" rel="noopener" aria-label="Open Concept 01 Brutalist Iron Editorial in a new tab">&#8599;</a>
+            </div>
           </div>
-          <div class="concept-actions">
-            <button class="mini-btn" type="button" data-focus="brutalist">Expand</button>
-            <a class="mini-btn" href="concepts/brutalist.html" target="_blank" rel="noopener">&#8599;</a>
+          <iframe class="concept-frame" src="concepts/brutalist.html" title="Concept 01: Brutalist Iron Editorial"></iframe>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <div class="concept-meta">
+              <span class="concept-tag">CONCEPT 02 &middot; ALABASTER &amp; FOREST</span>
+              <h2 class="concept-name">Daylight Sanctuary</h2>
+            </div>
+            <div class="concept-actions">
+              <button class="mini-btn" type="button" data-focus="daylight" aria-label="Expand Concept 02 Daylight Sanctuary">Expand</button>
+              <a class="mini-btn" href="concepts/daylight.html" target="_blank" rel="noopener" aria-label="Open Concept 02 Daylight Sanctuary in a new tab">&#8599;</a>
+            </div>
           </div>
-        </div>
-        <iframe class="concept-frame" src="concepts/brutalist.html" title="Concept 01: Brutalist Iron Editorial"></iframe>
+          <iframe class="concept-frame" src="concepts/daylight.html" title="Concept 02: Daylight Sanctuary"></iframe>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <div class="concept-meta">
+              <span class="concept-tag">CONCEPT 03 &middot; SLATE &amp; ELECTRIC VOLT</span>
+              <h2 class="concept-name">Midnight Kinetic 24/7</h2>
+            </div>
+            <div class="concept-actions">
+              <button class="mini-btn" type="button" data-focus="kinetic" aria-label="Expand Concept 03 Midnight Kinetic 24/7">Expand</button>
+              <a class="mini-btn" href="concepts/kinetic.html" target="_blank" rel="noopener" aria-label="Open Concept 03 Midnight Kinetic 24/7 in a new tab">&#8599;</a>
+            </div>
+          </div>
+          <iframe class="concept-frame" src="concepts/kinetic.html" title="Concept 03: Midnight Kinetic 24/7"></iframe>
+        </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <div class="concept-meta">
+              <span class="concept-tag">CONCEPT 04 &middot; OBSIDIAN, INDIGO &amp; GOLD/CORAL</span>
+              <h2 class="concept-name">Midnight 3D Pass</h2>
+            </div>
+            <div class="concept-actions">
+              <button class="mini-btn" type="button" data-focus="midnight" aria-label="Expand Concept 04 Midnight 3D Pass">Expand</button>
+              <a class="mini-btn" href="concepts/midnight.html" target="_blank" rel="noopener" aria-label="Open Concept 04 Midnight 3D Pass in a new tab">&#8599;</a>
+            </div>
+          </div>
+          <iframe class="concept-frame" src="concepts/midnight.html" title="Concept 04: Midnight 3D Pass"></iframe>
+        </article>
       </section>
 
-      <section class="concept-card">
-        <div class="concept-head">
-          <div class="concept-meta">
-            <span class="concept-tag">CONCEPT 02 &middot; ALABASTER &amp; FOREST</span>
-            <span class="concept-name">Daylight Sanctuary</span>
-          </div>
-          <div class="concept-actions">
-            <button class="mini-btn" type="button" data-focus="daylight">Expand</button>
-            <a class="mini-btn" href="concepts/daylight.html" target="_blank" rel="noopener">&#8599;</a>
-          </div>
-        </div>
-        <iframe class="concept-frame" src="concepts/daylight.html" title="Concept 02: Daylight Sanctuary"></iframe>
-      </section>
-
-      <section class="concept-card">
-        <div class="concept-head">
-          <div class="concept-meta">
-            <span class="concept-tag">CONCEPT 03 &middot; SLATE &amp; ELECTRIC VOLT</span>
-            <span class="concept-name">Midnight Kinetic 24/7</span>
-          </div>
-          <div class="concept-actions">
-            <button class="mini-btn" type="button" data-focus="kinetic">Expand</button>
-            <a class="mini-btn" href="concepts/kinetic.html" target="_blank" rel="noopener">&#8599;</a>
-          </div>
-        </div>
-        <iframe class="concept-frame" src="concepts/kinetic.html" title="Concept 03: Midnight Kinetic 24/7"></iframe>
-      </section>
-
-      <section class="concept-card">
-        <div class="concept-head">
-          <div class="concept-meta">
-            <span class="concept-tag">CONCEPT 04 &middot; OBSIDIAN, INDIGO &amp; GOLD/CORAL</span>
-            <span class="concept-name">Cult Midnight Pass</span>
-          </div>
-          <div class="concept-actions">
-            <button class="mini-btn" type="button" data-focus="cult">Expand</button>
-            <a class="mini-btn" href="concepts/cult.html" target="_blank" rel="noopener">&#8599;</a>
-          </div>
-        </div>
-        <iframe class="concept-frame" src="concepts/cult.html" title="Concept 04: Cult Midnight Pass"></iframe>
+      <!-- SINGLE EXPANDED VIEW -->
+      <section
+        class="focus-stage"
+        id="panel-focus"
+        role="tabpanel"
+        aria-labelledby="tab-all"
+        tabindex="0"
+        hidden
+        data-focus-stage
+      >
+        <iframe class="focus-frame" title="Expanded Website Preview" data-focus-frame></iframe>
       </section>
     </main>
-
-    <!-- SINGLE EXPANDED VIEW -->
-    <section class="focus-stage" hidden data-focus-stage>
-      <iframe class="focus-frame" src="concepts/brutalist.html" title="Expanded Website Preview" data-focus-frame></iframe>
-    </section>
   </div>
 
   <script>
@@ -340,57 +551,123 @@
       brutalist: "concepts/brutalist.html",
       daylight: "concepts/daylight.html",
       kinetic: "concepts/kinetic.html",
-      cult: "concepts/cult.html",
+      midnight: "concepts/midnight.html",
     };
 
-    const viewButtons = document.querySelectorAll("[data-view]");
+    const tablist = document.querySelector("[data-tablist]");
+    const viewButtons = Array.from(document.querySelectorAll("[data-view]"));
     const gridStage = document.querySelector("[data-grid-stage]");
     const focusStage = document.querySelector("[data-focus-stage]");
     const focusFrame = document.querySelector("[data-focus-frame]");
     const viewportGroup = document.querySelector("[data-viewport-group]");
     const openFullLink = document.querySelector("[data-open-full]");
-    const sizeButtons = document.querySelectorAll("[data-size]");
+    const sizeButtons = Array.from(document.querySelectorAll("[data-size]"));
 
-    function setView(view) {
+    function applyViewState(view, { moveFocus = false } = {}) {
+      let activeBtn = null;
       viewButtons.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.view === view);
+        const active = btn.dataset.view === view;
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        btn.toggleAttribute("focusgroupstart", active);
+        if (active) activeBtn = btn;
       });
+
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
 
       if (view === "all") {
         gridStage.hidden = false;
         focusStage.hidden = true;
         viewportGroup.hidden = true;
         openFullLink.hidden = true;
+        if (moveFocus) gridStage.focus();
         return;
       }
 
       const url = CONCEPTS[view];
       if (!url) return;
+
       gridStage.hidden = true;
       focusStage.hidden = false;
+      focusStage.setAttribute("aria-labelledby", `tab-${view}`);
       viewportGroup.hidden = false;
       openFullLink.hidden = false;
       openFullLink.href = url;
+
       if (focusFrame.getAttribute("src") !== url) {
         focusFrame.setAttribute("src", url);
       }
+      if (moveFocus) focusStage.focus();
     }
 
-    viewButtons.forEach((btn) => {
+    function setView(view, options = {}) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reducedMotion) {
+        applyViewState(view, options);
+        return;
+      }
+      document.startViewTransition(() => {
+        applyViewState(view, options);
+      });
+    }
+
+    viewButtons.forEach((btn, index) => {
       btn.addEventListener("click", () => setView(btn.dataset.view));
+
+      btn.addEventListener("focus", () => {
+        if (btn.getAttribute("aria-selected") !== "true") {
+          setView(btn.dataset.view);
+        }
+      });
+
+      btn.addEventListener("keydown", (event) => {
+        if (Object.hasOwn(HTMLElement.prototype, "focusGroup")) return;
+        let nextIndex = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % viewButtons.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + viewButtons.length) % viewButtons.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = viewButtons.length - 1;
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          viewButtons[nextIndex].focus();
+        }
+      });
     });
 
     document.querySelectorAll("[data-focus]").forEach((btn) => {
-      btn.addEventListener("click", () => setView(btn.dataset.focus));
+      btn.addEventListener("click", () => setView(btn.dataset.focus, { moveFocus: true }));
     });
 
     sizeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const isMobile = btn.dataset.size === "mobile";
-        sizeButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        sizeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         focusFrame.classList.toggle("is-mobile", isMobile);
       });
     });
+
+    if (tablist && !CSS.supports("animation-timeline", "scroll()")) {
+      const first = tablist.firstElementChild;
+      const last = tablist.lastElementChild;
+      if (first && last) {
+        const fadeObserver = new IntersectionObserver(
+          (entries) => {
+            for (const { target, intersectionRatio } of entries) {
+              tablist.classList.toggle(
+                target === first ? "more-start" : "more-end",
+                intersectionRatio < 1
+              );
+            }
+          },
+          { root: tablist, threshold: 1, rootMargin: "1px" }
+        );
+        fadeObserver.observe(first);
+        fadeObserver.observe(last);
+      }
+    }
   </script>
 </body>
 </html>

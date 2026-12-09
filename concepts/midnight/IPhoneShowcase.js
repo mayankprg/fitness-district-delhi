@@ -56,7 +56,7 @@
             </div>
 
             <div class="iphone-cta-row">
-              <button class="btn-cult-white" type="button" data-open-trial="24/7 Digital Key Trial">
+              <button class="btn-fd-white" type="button" data-open-trial="24/7 Digital Key Trial">
                 <span>GET 3-DAY PASS</span>
               </button>
               <a class="btn-glass-ghost" href="#passes">COMPARE PASSES</a>
