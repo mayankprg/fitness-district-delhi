@@ -1,26 +1,24 @@
 const CLUB_SCHEDULES = {
-  cp: {
-    label: "Connaught Place (Block B)",
-    address: "B-14 INNER CIRCLE, CONNAUGHT PLACE, NEW DELHI 110001",
-    transit: "VALET & RAJIV CHOWK METRO GATE 4 (2 MIN WALK)",
+  morning: {
+    label: "Raj Nagar Extension, Ghaziabad",
+    address: "RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017",
+    transit: "OPEN 24/7 · 5,000 SQ. FT. · FREE COFFEE BAR",
     sessions: [
       { time: "06:00 IST", title: "Barbell Foundations", coach: "Coach Vikram Rathore", spots: "3 SPOTS LEFT" },
       { time: "07:30 IST", title: "Hyrox Engine 60", coach: "Coach Ananya Nair", spots: "2 SPOTS LEFT" },
-      { time: "12:30 IST", title: "Executive Lunch Lift", coach: "Coach Kabir Gill", spots: "5 SPOTS LEFT" },
-      { time: "18:00 IST", title: "Olympic Snatch & Clean", coach: "Coach Vikram Rathore", spots: "4 SPOTS LEFT" },
-      { time: "19:30 IST", title: "Combat Conditioning", coach: "Coach Arjun Bisht", spots: "1 SPOT LEFT" },
+      { time: "09:00 IST", title: "FRC Joint Mobility", coach: "Coach Rhea Sethi", spots: "5 SPOTS LEFT" },
+      { time: "11:30 IST", title: "Open Floor + Coffee Bar", coach: "Self-Guided / 24/7", spots: "OPEN ACCESS" },
     ],
   },
-  gk1: {
-    label: "Greater Kailash I (M-Block)",
-    address: "M-42, M-BLOCK MARKET, GREATER KAILASH I, NEW DELHI 110048",
-    transit: "DEDICATED VALET & GK METRO (4 MIN WALK)",
+  evening: {
+    label: "Raj Nagar Extension, Ghaziabad",
+    address: "RAJ NAGAR EXTENSION, GHAZIABAD, UP 201017",
+    transit: "OPEN 24/7 · GENDER-SPECIFIC STEAM & HOT/COLD SHOWERS",
     sessions: [
-      { time: "06:30 IST", title: "Lower Body Strength", coach: "Coach Rhea Sethi", spots: "4 SPOTS LEFT" },
-      { time: "08:00 IST", title: "Metabolic Sled & Erg", coach: "Coach Devansh Kapoor", spots: "2 SPOTS LEFT" },
-      { time: "17:30 IST", title: "FRC Joint Mobility", coach: "Coach Rhea Sethi", spots: "6 SPOTS LEFT" },
-      { time: "19:00 IST", title: "Hyrox Doubles Prep", coach: "Coach Devansh Kapoor", spots: "3 SPOTS LEFT" },
-      { time: "20:15 IST", title: "Contrast Sauna & Plunge", coach: "Guided Recovery", spots: "5 SPOTS LEFT" },
+      { time: "17:30 IST", title: "Lower Body Strength", coach: "Coach Rhea Sethi", spots: "4 SPOTS LEFT" },
+      { time: "19:00 IST", title: "Metabolic Sled & Erg", coach: "Coach Devansh Kapoor", spots: "2 SPOTS LEFT" },
+      { time: "20:30 IST", title: "Combat Conditioning", coach: "Coach Arjun Bisht", spots: "3 SPOTS LEFT" },
+      { time: "22:00 - 05:00", title: "24/7 Night Iron Access", coach: "Biometric Entry", spots: "OPEN 24/7" },
     ],
   },
 };
@@ -97,7 +95,7 @@ function initScheduleTabs(openModal) {
     btn.addEventListener("click", () => renderClub(btn.dataset.club));
   });
 
-  renderClub("cp");
+  renderClub("morning");
 }
 
 function initBillingToggle() {
