@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness District — Midnight Kinetic 24/7 | Raj Nagar Extension, Ghaziabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: oklch(0.14 0.02 255);
+      --panel: oklch(0.19 0.024 255);
+      --border: oklch(0.29 0.025 255);
+      --ink: oklch(0.97 0.005 255);
+      --muted: oklch(0.73 0.015 255);
+      --volt: oklch(0.86 0.21 128);
+      --volt-ink: oklch(0.14 0.02 255);
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(100% - 2.5rem, 1200px); margin-inline: auto; }
+    .mono { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: oklch(0.14 0.02 255 / 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; min-height: 4.25rem; }
+    .logo { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; }
+    .logo span { color: var(--volt); }
+    .nav-links { display: flex; gap: 1.75rem; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--volt); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.7rem 1.35rem; font-weight: 700; font-size: 0.88rem;
+      border-radius: 4px; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-volt { background: var(--volt); color: var(--volt-ink); }
+    .btn-ghost { border-color: var(--border); color: var(--ink); }
+
+    .hero {
+      padding-block: clamp(3rem, 6vw, 5rem);
+      background: radial-gradient(circle at 80% 20%, oklch(0.26 0.06 255 / 0.45), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: oklch(0.86 0.21 128 / 0.14);
+      color: var(--volt);
+      border: 1px solid oklch(0.86 0.21 128 / 0.35);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; text-transform: uppercase; line-height: 0.98; }
+    h1 { font-size: clamp(3rem, 6.2vw, 5.1rem); font-weight: 800; margin-bottom: 1.1rem; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; }
+    .lead { color: var(--muted); max-width: 52ch; font-size: 1.05rem; margin-bottom: 1.75rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.25rem; }
+
+    .kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    .kpi strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--volt); display: block; line-height: 1; }
+    .kpi span { font-size: 0.74rem; color: var(--muted); }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .hero-card img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; }
+    .hero-card-bar {
+      display: flex; justify-content: space-between; padding: 0.85rem 1rem;
+      border-top: 1px solid var(--border); color: var(--muted);
+    }
+
+    .section { padding-block: clamp(3.5rem, 6vw, 5rem); border-top: 1px solid var(--border); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .box-num { color: var(--volt); margin-bottom: 0.75rem; display: block; }
+    .box h3 { font-size: 1.45rem; margin-bottom: 0.5rem; }
+    .box p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .tier {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .tier.hot { border-color: var(--volt); }
+    .tier-price { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: var(--volt); }
+    .tier ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+    footer { border-top: 1px solid var(--border); padding-block: 2.5rem; color: var(--muted); font-size: 0.88rem; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-4, .tiers { grid-template-columns: 1fr; }
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">FITNESS<span>DISTRICT</span></a>
+      <nav class="nav-links">
+        <a href="#zones">5,000 Sq. Ft.</a>
+        <a href="#recovery">Steam &amp; Showers</a>
+        <a href="#plans">24/7 Plans</a>
+      </nav>
+      <a href="#plans" class="btn btn-volt">JOIN 24/7</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge mono">RAJ NAGAR EXTENSION &middot; GHAZIABAD &middot; OPEN 24/7</span>
+          <h1>TRAIN ANY HOUR. NO EXCUSES.</h1>
+          <p class="lead">
+            5,000 sq. ft. of high-output strength &amp; conditioning in Raj Nagar Extension.
+            Open 24/7 with separate gender-specific steam rooms, hot &amp; cold showers,
+            and complimentary coffee on tap.
+          </p>
+          <div class="cta-row">
+            <a href="#plans" class="btn btn-volt">ACTIVATE 3-DAY PASS</a>
+            <a href="#zones" class="btn btn-ghost">VIEW FACILITIES</a>
+          </div>
+          <div class="kpi-bar mono">
+            <div class="kpi"><strong>5,000</strong><span>SQ. FT. FLOOR</span></div>
+            <div class="kpi"><strong>24/7</strong><span>ALWAYS OPEN</span></div>
+            <div class="kpi"><strong>M / F</strong><span>STEAM &amp; SHOWERS</span></div>
+            <div class="kpi"><strong>FREE</strong><span>COFFEE BAR</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/hero-gym.jpg" alt="Fitness District 24/7 strength floor in Raj Nagar Extension" />
+          <div class="hero-card-bar mono">
+            <span>RAJ NAGAR EXT. GHAZIABAD</span>
+            <span>24/7 BIOMETRIC ACCESS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="zones">
+      <div class="container">
+        <p class="mono" style="color:var(--volt);margin-bottom:0.5rem;">CLUB SPECIFICATIONS</p>
+        <h2>BUILT FOR 24/7 PERFORMANCE</h2>
+        <div class="grid-4">
+          <div class="box">
+            <span class="box-num mono">01 / FLOOR</span>
+            <h3>5,000 Sq. Ft. Arena</h3>
+            <p>Olympic lifting platforms, calibrated plates, turf sled lane, and conditioning ergs.</p>
+          </div>
+          <div class="box">
+            <span class="box-num mono">02 / HOURS</span>
+            <h3>Open 24/7 / 365</h3>
+            <p>Train at 5 AM, 3 PM, or 2 AM with seamless biometric entry and full power backup.</p>
+          </div>
+          <div class="box" id="recovery">
+            <span class="box-num mono">03 / RECOVERY</span>
+            <h3>Separate Steam &amp; Showers</h3>
+            <p>Gender-specific men&rsquo;s &amp; women&rsquo;s steam rooms plus hot &amp; cold shower suites.</p>
+          </div>
+          <div class="box">
+            <span class="box-num mono">04 / FUEL</span>
+            <h3>Free Coffee Bar</h3>
+            <p>Complimentary hot espresso, Americano, and cold brew for every member, every visit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="container">
+        <p class="mono" style="color:var(--volt);margin-bottom:0.5rem;">MEMBERSHIPS</p>
+        <h2>PICK YOUR 24/7 ACCESS</h2>
+        <div class="tiers">
+          <div class="tier">
+            <h3>Base 24/7</h3>
+            <div class="tier-price">₹4,999<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <ul>
+              <li>24/7 access &mdash; 5,000 sq. ft. floor</li>
+              <li>Separate steam &amp; hot/cold showers</li>
+              <li>Free coffee bar access</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">START TRIAL</a>
+          </div>
+          <div class="tier hot">
+            <h3>All-Access Pro</h3>
+            <div class="tier-price">₹7,499<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <ul>
+              <li>Everything in Base 24/7</li>
+              <li>Unlimited coached Hyrox &amp; Barbell</li>
+              <li>Priority batch booking &amp; InBody scans</li>
+            </ul>
+            <a href="#" class="btn btn-volt">CLAIM 3-DAY PASS</a>
+          </div>
+          <div class="tier">
+            <h3>Founders Elite</h3>
+            <div class="tier-price">₹12,999<span style="font-size:1rem;color:var(--muted)">/MO</span></div>
+            <ul>
+              <li>Everything in All-Access Pro</li>
+              <li>4x 1-on-1 personal coaching sessions</li>
+              <li>Private locker &amp; kit laundry</li>
+            </ul>
+            <a href="#" class="btn btn-ghost">BOOK TOUR</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot mono">
+      <span>FITNESS DISTRICT &middot; RAJ NAGAR EXTENSION, GHAZIABAD</span>
+      <span>OPEN 24/7 &middot; 5,000 SQ. FT. &middot; STEAM &amp; HOT/COLD SHOWERS &middot; FREE COFFEE</span>
+    </div>
+  </footer>
+</body>
+</html>
