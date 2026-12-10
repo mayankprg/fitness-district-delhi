@@ -598,7 +598,7 @@ p {
 
 .spec-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 1.25rem 1.5rem;
 }
 
@@ -784,8 +784,8 @@ p {
   background: transparent;
   border: 0;
   min-block-size: 44px;
-  padding: 0.7rem 1.15rem;
-  font-size: 0.88rem;
+  padding: 0.65rem clamp(0.7rem, 2.5cqi, 1.15rem);
+  font-size: clamp(0.78rem, 0.72rem + 0.35cqi, 0.88rem);
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
