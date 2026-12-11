@@ -8,34 +8,34 @@
    ========================================================================== */
 
 :root {
-  /* Tinted Warm Obsidian Neutrals (hue 45) */
-  --bg-obsidian: oklch(0.13 0.008 45);
-  --bg-elevated: oklch(0.175 0.01 45);
-  --bg-surface: oklch(0.22 0.012 45);
-  --border-subtle: oklch(0.31 0.012 45);
-  --border-strong: oklch(0.45 0.015 45);
+  /* Strict Hex Palette — Obsidian & Terracotta */
+  --bg-obsidian: #11100F;
+  --bg-elevated: #1A1817;
+  --bg-surface: #221F1D;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
 
-  /* Light Editorial Contrast Band (Warm Delhi Sandstone) */
-  --bg-sandstone: oklch(0.945 0.014 75);
-  --ink-dark: oklch(0.15 0.012 45);
-  --ink-dark-muted: oklch(0.35 0.012 45);
-  --border-sandstone: oklch(0.78 0.016 70);
-  --sandstone-accent: oklch(0.45 0.18 30);
+  /* Light Editorial Contrast Band (Warm Sandstone) */
+  --bg-sandstone: #F5F2ED;
+  --ink-dark: #11100F;
+  --ink-dark-muted: #4A4640;
+  --border-sandstone: #E5E7EB;
+  --sandstone-accent: #B5370B;
 
   /* Text on Dark */
-  --ink-primary: oklch(0.96 0.008 65);
-  --ink-secondary: oklch(0.80 0.012 60);
-  --ink-muted: oklch(0.69 0.012 55);
+  --ink-primary: #F4F1EC;
+  --ink-secondary: #C7C1B8;
+  --ink-muted: #948E85;
 
-  /* Action-Led Primary Accent: Delhi Terracotta / Signal Vermilion */
-  --accent: oklch(0.67 0.20 32);
-  --accent-fill: oklch(0.51 0.20 32);
-  --accent-fill-hover: oklch(0.56 0.20 32);
-  --accent-ink: #ffffff;
+  /* Primary Accent: Terracotta */
+  --accent: #E26336;
+  --accent-fill: #C84314;
+  --accent-fill-hover: #D95121;
+  --accent-ink: #FFFFFF;
 
   /* Form Validation Feedback (WCAG AA on dark) */
-  --error-ink: oklch(0.76 0.17 25);
-  --valid-ink: oklch(0.76 0.16 145);
+  --error-ink: #F26D5B;
+  --valid-ink: #57C48B;
 
   /* Typography */
   --font-display: "Syne", system-ui, -apple-system, sans-serif;
@@ -45,7 +45,7 @@
   /* Spacing & Layout */
   --container-max: 1240px;
   --gutter: clamp(1rem, 3vw, 2.5rem);
-  --section-py: clamp(4rem, 7.5vw, 7rem);
+  --section-py: clamp(4.5rem, 7vw, 8rem);
   --radius-sharp: 2px;
   --radius-sm: 4px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,6 +53,12 @@
   color-scheme: dark;
   accent-color: var(--accent);
   scrollbar-gutter: stable;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-py: clamp(6rem, 7.5vw, 8rem);
+  }
 }
 
 /* Targeted element box-sizing (avoids global * reset overrides) */
@@ -77,7 +83,7 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -163,25 +169,24 @@ h2,
 h3 {
   font-family: var(--font-display);
   margin: 0;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.15rem, 1.35rem + 3.4vw, 4.75rem);
-  font-weight: 800;
+  font-size: clamp(2.15rem, 1.35rem + 3.4vw, 4.5rem);
+  font-weight: 600;
 }
 
 h2 {
-  font-size: clamp(1.65rem, 1.15rem + 2.2vw, 3.1rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  font-weight: 600;
 }
 
 h3 {
-  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.55rem);
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.4rem);
+  font-weight: 500;
 }
 
 p {
@@ -268,7 +273,7 @@ p {
   position: sticky;
   inset-block-start: 0;
   z-index: 100;
-  background-color: oklch(0.13 0.008 45 / 0.90);
+  background-color: rgba(17, 16, 15, 0.92);
   backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--border-subtle);
 }
@@ -297,7 +302,7 @@ p {
   background-color: var(--accent-fill);
   color: var(--accent-ink);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.95rem;
   border-radius: var(--radius-sharp);
 }
@@ -311,9 +316,9 @@ p {
 
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.025em;
 }
 
 .brand-city {
@@ -386,7 +391,7 @@ p {
 }
 
 .Drawer::backdrop {
-  background: oklch(0.05 0.005 45);
+  background: #0B0A09;
   opacity: calc(var(--drawer-backdrop) * 0.72);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -539,7 +544,7 @@ p {
 
 .hero-telemetry {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 0.85fr 0.85fr 1.3fr;
   gap: 1rem;
   padding-block-start: 1.5rem;
   border-block-start: 1px solid var(--border-subtle);
@@ -614,10 +619,10 @@ p {
 .spec-value {
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 2.2cqi, 1.7rem);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--ink-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
 }
@@ -653,7 +658,7 @@ p {
 }
 
 .discipline-row:hover {
-  background-color: oklch(0.16 0.009 45);
+  background-color: var(--bg-elevated);
 }
 
 .discipline-index {
@@ -732,7 +737,7 @@ p {
 }
 
 .standard-point h3 {
-  font-size: 1.18rem;
+  font-size: 1.125rem;
   margin-block-end: 0.35rem;
 }
 
@@ -849,8 +854,10 @@ p {
 
 .schedule-class {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.08rem;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 .schedule-coach {
@@ -935,7 +942,6 @@ p {
 
 .tier-featured {
   border-color: var(--accent);
-  box-shadow: inset 0 3px 0 0 var(--accent);
 }
 
 .tier-tag {
@@ -967,14 +973,15 @@ p {
 .currency {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .amount {
   font-family: var(--font-display);
   font-size: clamp(2rem, 2.8cqi, 2.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1020,12 +1027,8 @@ p {
   align-items: center;
   gap: 2rem;
   padding: clamp(1.75rem, 4vw, 3.25rem);
-  border: 1px solid var(--border-strong);
-  background: linear-gradient(
-    135deg,
-    var(--bg-elevated) 0%,
-    oklch(0.16 0.025 32) 100%
-  );
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
 }
 
 .cta-sub {
@@ -1079,7 +1082,7 @@ p {
 
 /* Native <dialog> Modal with Top-Layer Entry/Exit Animation & Scroll Containment */
 dialog.modal {
-  inline-size: min(100% - 2rem, 520px);
+  inline-size: min(100% - 2rem, 580px);
   max-inline-size: none;
   max-block-size: calc(100dvh - 2rem);
   margin: auto;
@@ -1107,7 +1110,7 @@ dialog.modal:modal {
 }
 
 dialog.modal::backdrop {
-  background-color: oklch(0.06 0.005 45 / 0);
+  background-color: rgba(11, 10, 9, 0);
   backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1134,11 +1137,11 @@ dialog.modal[open]:where(:not([data-closing])) {
 }
 
 dialog.modal[open]:where(:not([data-closing]))::backdrop {
-  background-color: oklch(0.06 0.005 45 / 0.8);
+  background-color: rgba(11, 10, 9, 0.8);
   backdrop-filter: blur(6px);
 
   @starting-style {
-    background-color: oklch(0.06 0.005 45 / 0);
+    background-color: rgba(11, 10, 9, 0);
     backdrop-filter: blur(0px);
   }
 }
@@ -1164,8 +1167,9 @@ dialog.modal[open]:where(:not([data-closing]))::backdrop {
 
 .modal-title {
   font-size: clamp(1.35rem, 1.15rem + 1vw, 1.85rem);
-  font-weight: 800;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .modal-close {
