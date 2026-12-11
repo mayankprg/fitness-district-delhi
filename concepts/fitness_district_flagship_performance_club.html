@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness District — 24/7 Performance Lab | Raj Nagar Extension, Ghaziabad</title>
+  <meta name="description" content="Fitness District is a 5,000 sq. ft. 24/7/365 performance club in Raj Nagar Extension, Ghaziabad (Delhi NCR) featuring Eleiko Olympic platforms, 40m Hyrox sled turf, combat mats, contrast recovery, and HEPA-13 air filtration.">
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN for rapid responsive utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090A0C',
+            surface: '#111317',
+            elevated: '#181B20',
+            volt: '#D4FF00',
+            steel: '#9CA3AF',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       MODERN WEB GUIDANCE: DESIGN TOKENS, OKLCH & PROGRESSIVE ENHANCEMENT
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      /* Standard hex fallbacks */
+      --bg-base: #090A0C;
+      --bg-surface: #111317;
+      --bg-elevated: #181B20;
+      --text-primary: #F4F5F7;
+      --text-muted: #9CA3AF;
+      --accent: #D4FF00;
+      --accent-dim: rgba(212, 255, 0, 0.14);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --danger: #FF5A5F;
+      --success: #22C55E;
+
+      /* Fluid typography tokens using clamp() */
+      --text-hero: clamp(2.5rem, 6vw + 0.75rem, 5.25rem);
+      --text-h2: clamp(1.85rem, 3.2vw + 0.5rem, 3rem);
+      --text-h3: clamp(1.25rem, 1.4vw + 0.5rem, 1.5rem);
+
+      accent-color: var(--accent);
+    }
+
+    /* Progressive enhancement: oklch() & color-mix() for wider gamut displays */
+    @supports (color: oklch(0.95 0.25 120)) {
+      :root {
+        --bg-base: oklch(0.14 0.008 260);
+        --bg-surface: oklch(0.18 0.01 260);
+        --bg-elevated: oklch(0.22 0.012 260);
+        --text-primary: oklch(0.97 0.004 260);
+        --text-muted: oklch(0.71 0.015 260);
+        --accent: oklch(0.93 0.22 118);
+        --accent-dim: color-mix(in oklch, var(--accent) 15%, transparent);
+        --border-subtle: color-mix(in oklch, var(--text-primary) 10%, transparent);
+        --border-strong: color-mix(in oklch, var(--text-primary) 20%, transparent);
+      }
+    }
+
+    /* Smooth accordion sizing where supported */
+    @supports (interpolate-size: allow-keywords) {
+      :root {
+        interpolate-size: allow-keywords;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial typography balance & readability */
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    /* Accessible :focus-visible ring */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Skip-to-content link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: #090A0C;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Architectural industrial grid background */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(212, 255, 0, 0.12) 0%, rgba(9, 10, 12, 0) 55%);
+    }
+
+    /* ==========================================================================
+       CSS CONTAINER QUERIES (@container) FOR ZONES & PRICING CARDS
+       ========================================================================== */
+    .zone-card-wrapper {
+      container-type: inline-size;
+      container-name: zone-card;
+    }
+
+    .zone-card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      height: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .zone-card-inner:hover {
+      border-color: rgba(212, 255, 0, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+    }
+
+    @container zone-card (min-width: 460px) {
+      .zone-card-inner {
+        padding: 2rem;
+      }
+      .zone-specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pricing-card-wrapper {
+      container-type: inline-size;
+      container-name: pricing-card;
+    }
+
+    .pricing-price {
+      font-size: clamp(2rem, 11cqi, 3rem);
+      line-height: 1.05;
+    }
+
+    /* ==========================================================================
+       NATIVE <dialog> WITH @starting-style & allow-discrete TRANSITIONS
+       ========================================================================== */
+    dialog.club-dialog {
+      margin: auto;
+      padding: 0;
+      width: min(94vw, 36rem);
+      max-height: 90dvh;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.25rem;
+      box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.85);
+      overflow-y: auto;
+
+      /* Discrete animation setup */
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        overlay 0.25s allow-discrete,
+        display 0.25s allow-discrete;
+    }
+
+    dialog.club-dialog[open] {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+      dialog.club-dialog[open] {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+    }
+
+    dialog.club-dialog::backdrop {
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition:
+        opacity 0.25s ease,
+        overlay 0.25s allow-discrete,
+        display 0.25s allow-discrete;
+    }
+
+    dialog.club-dialog[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      dialog.club-dialog[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       NATIVE POPOVER API STYLING
+       ========================================================================== */
+    [popover].telemetry-popover {
+      margin: auto;
+      inset: auto;
+      top: 4.75rem;
+      right: 1rem;
+      width: min(92vw, 21rem);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        overlay 0.2s allow-discrete,
+        display 0.2s allow-discrete;
+    }
+
+    [popover].telemetry-popover:popover-open {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      [popover].telemetry-popover:popover-open {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+    }
+
+    /* ==========================================================================
+       NATIVE <details name="club-faq"> EXCLUSIVE ACCORDION
+       ========================================================================== */
+    details.faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.875rem;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(212, 255, 0, 0.35);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item .faq-chevron {
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    details.faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition:
+        block-size 0.3s ease,
+        opacity 0.25s ease,
+        content-visibility 0.3s allow-discrete;
+    }
+
+    details.faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       MODERN ACCESSIBLE FORM VALIDATION (:user-invalid / :user-valid)
+       ========================================================================== */
+    .form-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 0.625rem;
+      padding: 0.75rem 0.875rem;
+      font-size: 0.9375rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+
+    .form-input:user-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px rgba(255, 90, 95, 0.2);
+    }
+
+    .form-input:user-valid {
+      border-color: rgba(34, 197, 94, 0.65);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.75rem;
+      color: #FF7B7F;
+      margin-top: 0.35rem;
+    }
+
+    .form-input:user-invalid + .field-error {
+      display: block;
+    }
+
+    /* ==========================================================================
+       SCROLL REVEALS & PREFERS-REDUCED-MOTION RESPECT
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-volt selection:text-obsidian">
+
+  <!-- Skip to Main Content Link for Keyboard & Screen Reader Users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       STICKY HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+
+      <!-- Brand Emblem & Wordmark -->
+      <a href="#" class="group flex items-center gap-3 focus-visible:outline-volt" aria-label="Fitness District Home">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-volt/40 bg-volt/10 text-volt transition-colors group-hover:bg-volt group-hover:text-obsidian">
+          <!-- Custom Geometric SVG Emblem -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5H20V8.5H8V11.25H16.5V14.75H8V19H4V5Z" fill="currentColor"/>
+            <rect x="15" y="15.5" width="5" height="3.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display text-lg font-bold tracking-wider text-white leading-none">FITNESS DISTRICT</span>
+          <span class="font-mono text-[10px] tracking-widest text-steel uppercase mt-1">NCR PERFORMANCE LAB</span>
+        </div>
+      </a>
+
+      <!-- Live 24/7 Status Badge + Native Popover Trigger (Desktop/Tablet) -->
+      <button
+        type="button"
+        popovertarget="biometric-popover"
+        class="hidden xl:inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-surface px-3.5 py-1.5 font-mono text-xs text-gray-200 transition hover:border-volt/50 hover:text-white"
+        aria-label="View 24/7 Biometric Access & Live Club Status"
+      >
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-volt opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-volt"></span>
+        </span>
+        <span>OPEN 24/7 • BIOMETRIC ACCESS</span>
+        <span class="text-white/30">|</span>
+        <span id="ist-clock" class="text-volt font-semibold">IST --:--</span>
+      </button>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-steel">
+        <a href="#zones" class="transition hover:text-white">Zones</a>
+        <a href="#schedule" class="transition hover:text-white">Schedule</a>
+        <a href="#membership" class="transition hover:text-white">Membership</a>
+        <a href="#location" class="transition hover:text-white">Location</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-open-modal="3-Day Complimentary Trial Pass"
+          class="inline-flex items-center justify-center rounded-lg bg-volt px-4 py-2.5 text-sm font-bold text-obsidian transition hover:bg-[#e5ff52] active:scale-[0.98]"
+        >
+          3-Day Free Pass
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-surface text-white md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden border-t border-white/10 bg-surface px-4 py-4 md:hidden">
+      <div class="mb-3 flex items-center justify-between rounded-lg border border-white/10 bg-obsidian px-3 py-2 font-mono text-xs">
+        <span class="flex items-center gap-2 text-gray-200">
+          <span class="h-2 w-2 rounded-full bg-volt"></span>
+          OPEN 24/7 • BIOMETRIC
+        </span>
+        <span id="ist-clock-mobile" class="text-volt font-semibold">IST --:--</span>
+      </div>
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
+        <a href="#zones" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-gray-200 hover:bg-white/5 hover:text-white">Training Zones</a>
+        <a href="#schedule" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-gray-200 hover:bg-white/5 hover:text-white">Daily Schedule (IST)</a>
+        <a href="#membership" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-gray-200 hover:bg-white/5 hover:text-white">Membership Plans</a>
+        <a href="#location" class="mobile-nav-link rounded-lg px-3 py-2.5 text-base font-medium text-gray-200 hover:bg-white/5 hover:text-white">Location &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Native Popover API: Biometric & Club Telemetry Info -->
+  <div id="biometric-popover" popover class="telemetry-popover">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-volt">Live Facility Telemetry</p>
+        <h3 class="mt-1 font-display text-base font-bold text-white">24/7 Biometric Keycard Access</h3>
+      </div>
+      <button type="button" popovertarget="biometric-popover" popovertargetaction="hide" class="rounded-md p-1 text-steel hover:bg-white/10 hover:text-white" aria-label="Close telemetry popover">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="mt-2.5 text-xs leading-relaxed text-steel">
+      Members enjoy uninterrupted 365-day access via encrypted biometric &amp; NFC keycard entry, including Night Iron hours (22:00 – 05:00 IST).
+    </p>
+    <dl class="mt-3 grid grid-cols-2 gap-2 border-t border-white/10 pt-3 font-mono text-[11px]">
+      <div>
+        <dt class="text-steel">AIR QUALITY</dt>
+        <dd class="text-white font-semibold">HEPA-13 Active</dd>
+      </div>
+      <div>
+        <dt class="text-steel">POWER GRID</dt>
+        <dd class="text-white font-semibold">100% Backup</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content">
+
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="relative overflow-hidden bg-tech-grid hero-glow border-b border-white/10">
+      <div class="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-7">
+            <!-- Location & Coordinates Eyebrow -->
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-3.5 py-1.5 font-mono text-xs text-gray-200">
+              <span class="text-volt font-semibold">RAJ NAGAR EXTENSION • GHAZIABAD • DELHI NCR</span>
+              <span class="hidden sm:inline text-white/25">|</span>
+              <span class="text-steel">28.7041° N, 77.4326° E</span>
+            </div>
+
+            <!-- Display Headline -->
+            <h1 class="mt-6 font-display font-bold uppercase tracking-tight text-white leading-[0.98]" style="font-size: var(--text-hero);">
+              Built for <span class="text-volt">Iron</span>, Engine &amp; Recovery.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-steel sm:text-lg">
+              A 5,000 sq. ft. 24/7/365 performance club engineered for serious lifters, Hyrox athletes, and combat conditioning. Calibrated Eleiko steel, a 40-meter competition sled turf, contrast recovery suites, and medical-grade HEPA-13 air filtration.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                data-open-modal="3-Day Complimentary Trial Pass"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-volt px-6 py-3.5 text-base font-bold text-obsidian shadow-[0_0_30px_-8px_rgba(212,255,0,0.65)] transition hover:bg-[#e5ff52] active:scale-[0.98]"
+              >
+                Claim 3-Day Trial Pass
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+              <a
+                href="#zones"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-surface/80 px-6 py-3.5 text-base font-semibold text-white transition hover:border-white/40 hover:bg-elevated"
+              >
+                Explore Training Zones
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Architectural Performance Floor Blueprint Graphic (Zero Broken Images) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl border border-white/15 bg-surface/90 p-5 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[11px] text-steel">
+                <span>FLOORPLAN // SCHEMATIC_01</span>
+                <span class="text-volt">5,000 SQ. FT.</span>
+              </div>
+
+              <!-- Crisp SVG Architectural Floorplan Schematic -->
+              <svg viewBox="0 0 420 310" class="mt-4 w-full h-auto" role="img" aria-label="Architectural floorplan schematic of Fitness District showing the 4 training zones: Strength and Barbell Lab, 40m Hyrox Turf, Combat and Mobility, and Recovery Suites">
+                <defs>
+                  <pattern id="smallGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <path d="M 14 0 L 0 0 0 14" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.75"/>
+                  </pattern>
+                </defs>
+                <rect width="420" height="310" rx="10" fill="#090A0C"/>
+                <rect width="420" height="310" rx="10" fill="url(#smallGrid)"/>
+
+                <!-- Zone 01: Strength & Barbell Lab -->
+                <rect x="16" y="16" width="230" height="165" rx="8" fill="#13161C" stroke="#D4FF00" stroke-opacity="0.55" stroke-width="1.25"/>
+                <text x="28" y="36" fill="#D4FF00" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Z01 // BARBELL LAB</text>
+                <text x="28" y="51" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9">12 Eleiko Platforms &amp; Rogue Racks</text>
+                <!-- 12 Platform Mini-Grid -->
+                <g fill="#1F242D" stroke="rgba(255,255,255,0.16)" stroke-width="0.8">
+                  <rect x="28" y="66" width="44" height="28" rx="3"/><rect x="80" y="66" width="44" height="28" rx="3"/><rect x="132" y="66" width="44" height="28" rx="3"/><rect x="184" y="66" width="48" height="28" rx="3"/>
+                  <rect x="28" y="102" width="44" height="28" rx="3"/><rect x="80" y="102" width="44" height="28" rx="3"/><rect x="132" y="102" width="44" height="28" rx="3"/><rect x="184" y="102" width="48" height="28" rx="3"/>
+                  <rect x="28" y="138" width="44" height="28" rx="3"/><rect x="80" y="138" width="44" height="28" rx="3"/><rect x="132" y="138" width="44" height="28" rx="3"/><rect x="184" y="138" width="48" height="28" rx="3"/>
+                </g>
+
+                <!-- Zone 02: 40m Metabolic & Hyrox Turf -->
+                <rect x="258" y="16" width="146" height="278" rx="8" fill="#13161C" stroke="rgba(255,255,255,0.22)" stroke-width="1.25"/>
+                <text x="270" y="36" fill="#F4F5F7" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">Z02 // HYROX TURF</text>
+                <text x="270" y="51" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="9">40m Sled Track + Ergs</text>
+                <!-- Turf Lanes -->
+                <line x1="305" y1="66" x2="305" y2="278" stroke="rgba(212,255,0,0.35)" stroke-dasharray="4 4" stroke-width="1"/>
+                <line x1="355" y1="66" x2="355" y2="278" stroke="rgba(212,255,0,0.35)" stroke-dasharray="4 4" stroke-width="1"/>
+                <text x="273" y="110" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="8">10M</text>
+                <text x="273" y="165" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="8">20M</text>
+                <text x="273" y="220" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="8">30M</text>
+                <text x="273" y="272" fill="#D4FF00" font-family="JetBrains Mono, monospace" font-size="8">40M</text>
+
+                <!-- Zone 03: Combat & Mobility -->
+                <rect x="16" y="193" width="112" height="101" rx="8" fill="#13161C" stroke="rgba(255,255,255,0.22)" stroke-width="1.25"/>
+                <text x="26" y="213" fill="#F4F5F7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Z03 // COMBAT</text>
+                <text x="26" y="228" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="8.5">Tatami &amp; FRC</text>
+                <circle cx="48" cy="262" r="10" fill="none" stroke="#D4FF00" stroke-opacity="0.5" stroke-width="1.2"/>
+                <circle cx="88" cy="262" r="10" fill="none" stroke="#D4FF00" stroke-opacity="0.5" stroke-width="1.2"/>
+
+                <!-- Zone 04: Recovery & Coffee Bar -->
+                <rect x="138" y="193" width="108" height="101" rx="8" fill="#13161C" stroke="rgba(255,255,255,0.22)" stroke-width="1.25"/>
+                <text x="148" y="213" fill="#F4F5F7" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Z04 // RECOVERY</text>
+                <text x="148" y="228" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="8.5">Steam &amp; Coffee</text>
+                <rect x="150" y="246" width="84" height="34" rx="4" fill="#1F242D" stroke="rgba(255,255,255,0.12)"/>
+                <text x="162" y="267" fill="#D4FF00" font-family="JetBrains Mono, monospace" font-size="8.5">HEPA-13 AIR</text>
+              </svg>
+
+              <div class="mt-4 flex items-center justify-between font-mono text-[11px] text-steel">
+                <span>BIOMETRIC ENTRY ACTIVE</span>
+                <span class="text-white">365 DAYS / YEAR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Stat Telemetry Strip -->
+        <dl class="mt-14 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 lg:grid-cols-4">
+          <div class="rounded-xl border border-white/10 bg-surface/70 p-4">
+            <dt class="font-mono text-xs uppercase tracking-wider text-steel">Performance Floor</dt>
+            <dd class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">5,000 <span class="text-volt text-lg">SQ. FT.</span></dd>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-surface/70 p-4">
+            <dt class="font-mono text-xs uppercase tracking-wider text-steel">Biometric Keycard Access</dt>
+            <dd class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">24/7 <span class="text-volt text-lg">/ 365</span></dd>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-surface/70 p-4">
+            <dt class="font-mono text-xs uppercase tracking-wider text-steel">Calibrated Eleiko &amp; Rogue</dt>
+            <dd class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">12 <span class="text-volt text-lg">PLATFORMS</span></dd>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-surface/70 p-4">
+            <dt class="font-mono text-xs uppercase tracking-wider text-steel">Air &amp; Full Power Backup</dt>
+            <dd class="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">HEPA-13 <span class="text-volt text-lg">AIR</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FACILITIES & TRAINING ZONES (@container QUERIES)
+         ====================================================================== -->
+    <section id="zones" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">01 // Facilities &amp; Training Zones</p>
+          <h2 class="mt-3 font-display font-bold text-white" style="font-size: var(--text-h2);">
+            Four Purpose-Built Performance Environments.
+          </h2>
+          <p class="mt-3 text-base text-steel">
+            Every square foot of our Raj Nagar Extension lab is calibrated for strength progression, metabolic output, and rapid physiological recovery.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <!-- Zone 01 -->
+          <article class="zone-card-wrapper reveal">
+            <div class="zone-card-inner">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-md bg-volt/15 px-2.5 py-1 font-mono text-xs font-semibold text-volt">ZONE 01</span>
+                  <svg class="h-6 w-6 text-steel" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10v4m3-6v8m12-8v8m3-6v4M6 12h12"/>
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white">Strength &amp; Barbell Lab</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-steel">
+                  Engineered for powerlifting, Olympic weightlifting, and measurable hypertrophy with competition-grade steel and real-time bar speed telemetry.
+                </p>
+              </div>
+              <ul class="zone-specs-grid grid grid-cols-1 gap-2 border-t border-white/10 pt-4 text-xs text-gray-200">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>12 Olympic lifting platforms</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Calibrated Eleiko kg plates</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Rogue power racks &amp; specialty bars</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Velocity-based tracking sensors</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Zone 02 -->
+          <article class="zone-card-wrapper reveal">
+            <div class="zone-card-inner">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-md bg-volt/15 px-2.5 py-1 font-mono text-xs font-semibold text-volt">ZONE 02</span>
+                  <svg class="h-6 w-6 text-steel" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white">Metabolic &amp; Hyrox Engine</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-steel">
+                  Dedicated hybrid-athlete conditioning lane built for Hyrox race prep, threshold intervals, and precision lactate pacing.
+                </p>
+              </div>
+              <ul class="zone-specs-grid grid grid-cols-1 gap-2 border-t border-white/10 pt-4 text-xs text-gray-200">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>40-meter competition sled turf</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Concept2 RowErgs &amp; SkiErgs</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Rogue Echo Bikes</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Hyrox race prep &amp; lactate pacing</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Zone 03 -->
+          <article class="zone-card-wrapper reveal">
+            <div class="zone-card-inner">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-md bg-volt/15 px-2.5 py-1 font-mono text-xs font-semibold text-volt">ZONE 03</span>
+                  <svg class="h-6 w-6 text-steel" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.364-6.364l-12.728 12.728"/>
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white">Combat &amp; Athletic Mobility</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-steel">
+                  High-impact striking meets joint longevity. Train Boxing, Muay Thai, Functional Range Conditioning (FRC), and fluid kettlebell work.
+                </p>
+              </div>
+              <ul class="zone-specs-grid grid grid-cols-1 gap-2 border-t border-white/10 pt-4 text-xs text-gray-200">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Shock-absorbing tatami mats</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Heavy leather boxing &amp; Muay Thai bags</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>FRC joint mobility programming</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Competition kettlebell flow zone</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Zone 04 -->
+          <article class="zone-card-wrapper reveal">
+            <div class="zone-card-inner">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-md bg-volt/15 px-2.5 py-1 font-mono text-xs font-semibold text-volt">ZONE 04</span>
+                  <svg class="h-6 w-6 text-steel" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.5 3.5-5 6.5-5 10a5 5 0 0010 0c0-3.5-2.5-6.5-5-10z"/>
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-2xl font-bold text-white">Recovery &amp; Amenities</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-steel">
+                  Reset your nervous system post-session with contrast thermal suites, complimentary specialty coffee, and clean, uninterrupted air and power.
+                </p>
+              </div>
+              <ul class="zone-specs-grid grid grid-cols-1 gap-2 border-t border-white/10 pt-4 text-xs text-gray-200">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Separate gender-specific steam rooms</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Hot &amp; cold contrast shower suites</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>Free coffee bar (Black, Americano, Cold Brew)</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-volt"></span>HEPA-13 filtration &amp; full power backup</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DAILY SESSION SCHEDULE (IST) — INTERACTIVE FILTERABLE TIMETABLE
+         ====================================================================== -->
+    <section id="schedule" class="border-y border-white/10 bg-surface/40 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-volt">02 // Daily Session Schedule (IST)</p>
+            <h2 class="mt-3 font-display font-bold text-white" style="font-size: var(--text-h2);">
+              Coached Blocks &amp; 24/7 Open Iron.
+            </h2>
+          </div>
+
+          <!-- Accessible Filter Tabs -->
+          <div role="tablist" aria-label="Filter daily schedule by time of day" class="inline-flex rounded-xl border border-white/15 bg-obsidian p-1">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="schedule-tab rounded-lg bg-volt px-4 py-2 text-xs font-bold text-obsidian transition sm:text-sm">
+              All Sessions
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="morning" class="schedule-tab rounded-lg px-4 py-2 text-xs font-semibold text-steel transition hover:text-white sm:text-sm">
+              Morning
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="evening" class="schedule-tab rounded-lg px-4 py-2 text-xs font-semibold text-steel transition hover:text-white sm:text-sm">
+              Evening &amp; Night
+            </button>
+          </div>
+        </div>
+
+        <!-- Timetable List -->
+        <div id="schedule-list" class="mt-10 space-y-3 reveal" aria-live="polite">
+          <!-- Morning Sessions -->
+          <div data-period="morning" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">06:00 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Barbell Foundations</h3>
+                <p class="text-sm text-steel">Coach Vikram Rathore • Strength &amp; Barbell Lab</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: Barbell Foundations (06:00 IST)" data-session="Barbell Foundations (06:00 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="morning" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">07:30 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Hyrox Engine 60</h3>
+                <p class="text-sm text-steel">Coach Ananya Nair • Metabolic &amp; Hyrox Engine</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: Hyrox Engine 60 (07:30 IST)" data-session="Hyrox Engine 60 (07:30 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="morning" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">09:00 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">FRC Joint Mobility</h3>
+                <p class="text-sm text-steel">Coach Rhea Sethi • Combat &amp; Athletic Mobility</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: FRC Joint Mobility (09:00 IST)" data-session="FRC Joint Mobility (09:00 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="morning" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-obsidian/70 p-5 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-steel sm:w-32">11:30 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Open Floor + Coffee Bar</h3>
+                <p class="text-sm text-steel">Self-Guided / 24/7 • All 4 Zones &amp; Complimentary Coffee</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center rounded-full border border-white/15 bg-surface px-3 py-1 font-mono text-xs text-steel">
+              OPEN ACCESS
+            </span>
+          </div>
+
+          <!-- Evening & Night Sessions -->
+          <div data-period="evening" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">17:30 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Lower Body Strength</h3>
+                <p class="text-sm text-steel">Coach Rhea Sethi • Strength &amp; Barbell Lab</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: Lower Body Strength (17:30 IST)" data-session="Lower Body Strength (17:30 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="evening" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">19:00 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Metabolic Sled &amp; Erg</h3>
+                <p class="text-sm text-steel">Coach Devansh Kapoor • Metabolic &amp; Hyrox Engine</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: Metabolic Sled & Erg (19:00 IST)" data-session="Metabolic Sled & Erg (19:00 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="evening" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-surface p-5 transition hover:border-volt/40 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">20:30 IST</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Combat Conditioning</h3>
+                <p class="text-sm text-steel">Coach Arjun Bisht • Combat &amp; Athletic Mobility</p>
+              </div>
+            </div>
+            <button type="button" data-open-modal="Session: Combat Conditioning (20:30 IST)" data-session="Combat Conditioning (20:30 IST)" class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-elevated px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-volt hover:bg-volt hover:text-obsidian">
+              Reserve Spot
+            </button>
+          </div>
+
+          <div data-period="evening" class="schedule-row flex flex-col justify-between gap-4 rounded-xl border border-volt/25 bg-obsidian/90 p-5 sm:flex-row sm:items-center">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+              <span class="font-mono text-sm font-semibold text-volt sm:w-32">22:00 – 05:00</span>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">24/7 Night Iron Access</h3>
+                <p class="text-sm text-steel">Biometric Entry • Uninterrupted Full Floor Access</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-2 rounded-full border border-volt/35 bg-volt/10 px-3 py-1 font-mono text-xs font-semibold text-volt">
+              BIOMETRIC KEYCARD
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MEMBERSHIP PLANS (+ GST; SAVE 18% WITH ANNUAL BILLING)
+         ====================================================================== -->
+    <section id="membership" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-volt">03 // Membership Plans</p>
+            <h2 class="mt-3 font-display font-bold text-white" style="font-size: var(--text-h2);">
+              Transparent Tiers. Zero Hidden Fees.
+            </h2>
+            <p class="mt-2 text-sm text-steel">All prices + GST. Save 18% with Annual Billing.</p>
+          </div>
+
+          <!-- Accessible Monthly / Annual Billing Toggle -->
+          <div class="flex items-center gap-3 rounded-xl border border-white/15 bg-surface p-1.5">
+            <button
+              type="button"
+              id="btn-monthly"
+              aria-pressed="false"
+              class="rounded-lg px-4 py-2 text-sm font-semibold text-steel transition hover:text-white"
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              id="btn-annual"
+              aria-pressed="true"
+              class="inline-flex items-center gap-2 rounded-lg bg-volt px-4 py-2 text-sm font-bold text-obsidian transition"
+            >
+              Annual
+              <span class="rounded bg-obsidian/15 px-1.5 py-0.5 font-mono text-[11px] font-bold">SAVE 18%</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Membership Cards -->
+        <div class="mt-12 grid gap-6 lg:grid-cols-3">
+          <!-- Tier 1: District Base -->
+          <article class="pricing-card-wrapper reveal">
+            <div class="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-surface p-7">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">District Base</h3>
+                <p class="mt-1.5 text-sm text-steel">Essential 24/7 floor &amp; recovery access.</p>
+                <div class="mt-6 flex items-baseline gap-1.5">
+                  <span class="pricing-price font-display font-bold text-white" data-monthly="₹4,999" data-annual="₹4,099">₹4,099</span>
+                  <span class="font-mono text-xs text-steel">/mo + GST</span>
+                </div>
+                <p class="billing-note mt-1 font-mono text-[11px] text-volt">Billed annually (Save 18%)</p>
+
+                <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-gray-200">
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>24/7 open floor biometric access</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Steam rooms &amp; hot/cold shower suites</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Complimentary fresh-brewed coffee bar</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>1x monthly InBody body composition scan</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-open-modal="Membership: District Base"
+                class="mt-8 w-full rounded-xl border border-white/20 bg-elevated py-3 text-sm font-bold text-white transition hover:border-volt hover:bg-volt hover:text-obsidian"
+              >
+                Select District Base
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 2: District All-Access (Most Popular) -->
+          <article class="pricing-card-wrapper reveal">
+            <div class="relative flex h-full flex-col justify-between rounded-2xl border-2 border-volt bg-surface p-7 shadow-[0_0_50px_-18px_rgba(212,255,0,0.3)]">
+              <span class="absolute -top-3.5 right-6 rounded-full bg-volt px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-obsidian">
+                Most Popular
+              </span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">District All-Access</h3>
+                <p class="mt-1.5 text-sm text-steel">Unlimited coached Hyrox, Barbell &amp; Combat.</p>
+                <div class="mt-6 flex items-baseline gap-1.5">
+                  <span class="pricing-price font-display font-bold text-white" data-monthly="₹7,499" data-annual="₹6,149">₹6,149</span>
+                  <span class="font-mono text-xs text-steel">/mo + GST</span>
+                </div>
+                <p class="billing-note mt-1 font-mono text-[11px] text-volt">Billed annually (Save 18%)</p>
+
+                <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-gray-200">
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Everything in District Base</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Unlimited Hyrox, Barbell &amp; Combat classes</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Priority class booking window</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Velocity sensor &amp; race pacing analytics</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-open-modal="Membership: District All-Access"
+                class="mt-8 w-full rounded-xl bg-volt py-3 text-sm font-bold text-obsidian transition hover:bg-[#e5ff52]"
+              >
+                Select All-Access
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 3: Founders Black -->
+          <article class="pricing-card-wrapper reveal">
+            <div class="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-surface p-7">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">Founders Black</h3>
+                <p class="mt-1.5 text-sm text-steel">Private coaching &amp; white-glove club perks.</p>
+                <div class="mt-6 flex items-baseline gap-1.5">
+                  <span class="pricing-price font-display font-bold text-white" data-monthly="₹12,999" data-annual="₹10,659">₹10,659</span>
+                  <span class="font-mono text-xs text-steel">/mo + GST</span>
+                </div>
+                <p class="billing-note mt-1 font-mono text-[11px] text-volt">Billed annually (Save 18%)</p>
+
+                <ul class="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-gray-200">
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Everything in District All-Access</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>4x/month 1-on-1 strength coaching</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Dedicated private locker</li>
+                  <li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-volt"></span>Complimentary training kit laundry</li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-open-modal="Membership: Founders Black"
+                class="mt-8 w-full rounded-xl border border-white/20 bg-elevated py-3 text-sm font-bold text-white transition hover:border-volt hover:bg-volt hover:text-obsidian"
+              >
+                Apply for Founders Black
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dedicated 3-Day Complimentary Trial Pass Banner -->
+        <div class="mt-12 rounded-2xl border border-volt/35 bg-gradient-to-r from-surface via-elevated to-surface p-7 sm:p-10 reveal">
+          <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div class="max-w-2xl">
+              <span class="inline-block rounded-md bg-volt/15 px-2.5 py-1 font-mono text-xs font-semibold text-volt">DELHI NCR RESIDENTS</span>
+              <h3 class="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+                Experience Fitness District with a 3-Day Complimentary Trial Pass.
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-steel sm:text-base">
+                Includes full 5,000 sq. ft. floor access, 1 coached Hyrox or Barbell session, and a contrast recovery pass (steam + hot/cold suites + coffee bar).
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-modal="3-Day Complimentary Trial Pass"
+              class="shrink-0 rounded-xl bg-volt px-7 py-4 text-sm font-bold uppercase tracking-wider text-obsidian transition hover:bg-[#e5ff52]"
+            >
+              Claim 3-Day Pass
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CLUB PROTOCOL & FAQ (NATIVE <details name="club-faq"> ACCORDION)
+         ====================================================================== -->
+    <section class="border-t border-white/10 bg-surface/35 py-20 sm:py-24">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <p class="font-mono text-xs uppercase tracking-widest text-volt">04 // Club Protocol &amp; FAQ</p>
+          <h2 class="mt-3 font-display font-bold text-white" style="font-size: var(--text-h2);">
+            Standards &amp; Access Details.
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-3 reveal">
+          <details name="club-faq" class="faq-item" open>
+            <summary class="text-white">
+              <span>How does 24/7 Biometric Night Iron access work?</span>
+              <span class="faq-chevron font-mono text-xl leading-none text-steel">+</span>
+            </summary>
+            <div class="px-6 pb-5 text-sm leading-relaxed text-steel">
+              Every member is issued an encrypted biometric profile and NFC keycard at onboarding. Between 22:00 and 05:00 IST, the main turnstile unlocks seamlessly via your keycard with 24/7 CCTV monitoring and on-site security.
+            </div>
+          </details>
+
+          <details name="club-faq" class="faq-item">
+            <summary class="text-white">
+              <span>How do you maintain indoor air quality during Delhi NCR winter?</span>
+              <span class="faq-chevron font-mono text-xl leading-none text-steel">+</span>
+            </summary>
+            <div class="px-6 pb-5 text-sm leading-relaxed text-steel">
+              The entire 5,000 sq. ft. facility runs on industrial HEPA-13 air filtration with positive-pressure fresh air exchange and real-time AQI monitoring, backed by 100% power backup so training and climate control never drop.
+            </div>
+          </details>
+
+          <details name="club-faq" class="faq-item">
+            <summary class="text-white">
+              <span>Are the coffee bar and steam rooms included in all memberships?</span>
+              <span class="faq-chevron font-mono text-xl leading-none text-steel">+</span>
+            </summary>
+            <div class="px-6 pb-5 text-sm leading-relaxed text-steel">
+              Yes. Starting from District Base, every member gets complimentary fresh-brewed black coffee, Americano, and cold brew, plus full access to separate gender-specific steam rooms and hot &amp; cold contrast shower suites.
+            </div>
+          </details>
+
+          <details name="club-faq" class="faq-item">
+            <summary class="text-white">
+              <span>Who is eligible for the 3-Day Complimentary Trial Pass?</span>
+              <span class="faq-chevron font-mono text-xl leading-none text-steel">+</span>
+            </summary>
+            <div class="px-6 pb-5 text-sm leading-relaxed text-steel">
+              First-time visitors residing in Delhi NCR (Ghaziabad, Noida, Delhi, Gurugram, Faridabad) with a valid government ID. Your 3 consecutive days include full floor access, 1 coached Hyrox or Barbell session, and contrast recovery.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LOCATION, CONTACT & FOOTER
+         ====================================================================== -->
+    <section id="location" class="border-t border-white/10 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <!-- Contact & Coordinates -->
+          <div class="lg:col-span-6 reveal">
+            <p class="font-mono text-xs uppercase tracking-widest text-volt">05 // Location &amp; Contact</p>
+            <h2 class="mt-3 font-display font-bold text-white" style="font-size: var(--text-h2);">
+              Raj Nagar Extension, Ghaziabad.
+            </h2>
+            <p class="mt-3 text-base text-steel">
+              Raj Nagar Extension, Ghaziabad, UP 201017 (Delhi NCR). Ample dedicated parking and direct arterial access.
+            </p>
+
+            <dl class="mt-8 space-y-5 border-t border-white/10 pt-6 text-sm">
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="font-mono text-xs uppercase tracking-wider text-steel sm:w-32">Coordinates</dt>
+                <dd class="flex flex-wrap items-center gap-3 font-mono text-white">
+                  <span>28.7041° N, 77.4326° E</span>
+                  <button
+                    type="button"
+                    id="copy-coords-btn"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-surface px-2.5 py-1 text-xs text-volt transition hover:border-volt"
+                  >
+                    <span id="copy-coords-label">Copy Coordinates</span>
+                  </button>
+                </dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="font-mono text-xs uppercase tracking-wider text-steel sm:w-32">Hours</dt>
+                <dd class="text-white">Open 24/7, 365 days (biometric keycard access)</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="font-mono text-xs uppercase tracking-wider text-steel sm:w-32">Phone</dt>
+                <dd><a href="tel:+911204893100" class="text-white underline decoration-white/30 underline-offset-4 hover:text-volt">+91 120 489 3100</a></dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="font-mono text-xs uppercase tracking-wider text-steel sm:w-32">Email</dt>
+                <dd><a href="mailto:hello@fitnessdistrict.in" class="text-white underline decoration-white/30 underline-offset-4 hover:text-volt">hello@fitnessdistrict.in</a></dd>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:gap-4">
+                <dt class="font-mono text-xs uppercase tracking-wider text-steel sm:w-32">Social</dt>
+                <dd class="font-mono text-volt">@fitnessdistrict.ncr</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Stylized Interactive Location Telemetry Card -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-white/15 bg-surface p-6 bg-tech-grid flex flex-col justify-between">
+              <div class="flex items-center justify-between font-mono text-xs text-steel">
+                <span>NCR // SECTOR_RNE_201017</span>
+                <span class="rounded-full bg-volt/15 px-2.5 py-0.5 text-volt">LIVE</span>
+              </div>
+
+              <!-- Radar / Pin Graphic -->
+              <div class="my-8 flex flex-col items-center justify-center text-center">
+                <div class="relative flex h-24 w-24 items-center justify-center">
+                  <span class="absolute h-24 w-24 rounded-full border border-volt/25"></span>
+                  <span class="absolute h-16 w-16 rounded-full border border-volt/45"></span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-volt text-obsidian shadow-[0_0_24px_rgba(212,255,0,0.8)]">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="mt-4 font-display text-lg font-bold text-white">Fitness District Flagship</p>
+                <p class="font-mono text-xs text-steel">28.7041° N, 77.4326° E • 5,000 SQ. FT.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-steel">
+                <span>Raj Nagar Extension, Ghaziabad, UP 201017</span>
+                <button type="button" data-open-modal="3-Day Complimentary Trial Pass" class="font-semibold text-volt hover:underline">
+                  Book a Club Tour →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-obsidian py-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-steel sm:flex-row sm:px-6 lg:px-8">
+      <p>© <span id="year">2026</span> Fitness District. All rights reserved. Raj Nagar Extension, Ghaziabad.</p>
+      <p class="font-mono">24/7 BIOMETRIC • HEPA-13 • @fitnessdistrict.ncr</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       NATIVE <dialog> MODAL: TRIAL PASS, SESSION BOOKING & MEMBERSHIP INQUIRY
+       ======================================================================== -->
+  <dialog id="club-modal" class="club-dialog" aria-labelledby="modal-title">
+    <div class="p-6 sm:p-8">
+      <!-- Dialog Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-widest text-volt">Fitness District • Delhi NCR</p>
+          <h2 id="modal-title" class="mt-1 font-display text-2xl font-bold text-white">Claim Your 3-Day Trial Pass</h2>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          class="rounded-lg border border-white/15 p-2 text-steel transition hover:bg-white/10 hover:text-white"
+          aria-label="Close dialog"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Form View -->
+      <form id="trial-form" class="mt-6 space-y-4" novalidate>
+        <div>
+          <label for="full-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">Full Name</label>
+          <input id="full-name" name="name" type="text" required minlength="2" autocomplete="name" placeholder="e.g., Aarav Sharma" class="form-input">
+          <p class="field-error">Please enter your full name (at least 2 characters).</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">Phone (+91)</label>
+            <input id="phone" name="tel" type="tel" required pattern="[\+0-9\s\-]{10,15}" autocomplete="tel" placeholder="+91 98100 00000" class="form-input">
+            <p class="field-error">Enter a valid 10-digit Indian phone number.</p>
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@domain.in" class="form-input">
+            <p class="field-error">Please enter a valid email address.</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="interest" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">Pass / Membership Selection</label>
+          <select id="interest" name="interest" class="form-input">
+            <option value="3-Day Complimentary Trial Pass">3-Day Complimentary Trial Pass</option>
+            <option value="Membership: District Base">Membership: District Base</option>
+            <option value="Membership: District All-Access">Membership: District All-Access</option>
+            <option value="Membership: Founders Black">Membership: Founders Black</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="session-pref" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-300">Preferred Coached Session</label>
+          <select id="session-pref" name="session" class="form-input">
+            <option value="Hyrox Engine 60 (07:30 IST)">Hyrox Engine 60 (07:30 IST)</option>
+            <option value="Barbell Foundations (06:00 IST)">Barbell Foundations (06:00 IST)</option>
+            <option value="FRC Joint Mobility (09:00 IST)">FRC Joint Mobility (09:00 IST)</option>
+            <option value="Lower Body Strength (17:30 IST)">Lower Body Strength (17:30 IST)</option>
+            <option value="Metabolic Sled & Erg (19:00 IST)">Metabolic Sled &amp; Erg (19:00 IST)</option>
+            <option value="Combat Conditioning (20:30 IST)">Combat Conditioning (20:30 IST)</option>
+            <option value="Open Floor + Coffee Bar">Open Floor + Coffee Bar</option>
+          </select>
+        </div>
+
+        <label class="flex items-start gap-3 rounded-lg border border-white/10 bg-obsidian/70 p-3 text-xs text-steel cursor-pointer">
+          <input id="ncr-resident" type="checkbox" required class="mt-0.5 h-4 w-4 rounded">
+          <span>I confirm I am a Delhi NCR resident (valid photo ID required at front desk for biometric pass activation).</span>
+        </label>
+
+        <button type="submit" class="w-full rounded-xl bg-volt py-3.5 text-sm font-bold uppercase tracking-wider text-obsidian transition hover:bg-[#e5ff52]">
+          Generate Instant Digital Pass
+        </button>
+      </form>
+
+      <!-- Instant Digital Pass Confirmation State -->
+      <div id="pass-confirmation" class="hidden mt-6">
+        <div class="rounded-xl border border-volt/50 bg-obsidian p-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <span class="font-mono text-xs uppercase text-volt">PASS ACTIVATED</span>
+            <span id="pass-code" class="font-mono text-sm font-bold text-white">FD-NCR-0000</span>
+          </div>
+          <p class="mt-4 text-sm text-gray-200">
+            Welcome, <strong id="confirm-name" class="text-white">Athlete</strong>. Your request for <strong id="confirm-interest" class="text-volt">3-Day Trial Pass</strong> is confirmed.
+          </p>
+          <p class="mt-2 font-mono text-xs text-steel">
+            Session: <span id="confirm-session" class="text-white"></span>
+          </p>
+          <p class="mt-3 text-xs text-steel">
+            Show this code at our Raj Nagar Extension front desk to collect your temporary biometric keycard and contrast recovery pass.
+          </p>
+        </div>
+        <button type="button" id="done-modal-btn" class="mt-5 w-full rounded-xl border border-white/20 bg-elevated py-3 text-sm font-bold text-white hover:border-volt">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT (LIVE IST CLOCK, FILTERS, TOGGLES, DIALOG, CLIPBOARD)
+       ======================================================================== -->
+  <script>
+    (() => {
+      // 1. Live IST Clock (Asia/Kolkata)
+      const istDesktop = document.getElementById('ist-clock');
+      const istMobile = document.getElementById('ist-clock-mobile');
+      const updateISTClock = () => {
+        try {
+          const now = new Date();
+          const formatted = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(now);
+          const label = `IST ${formatted}`;
+          if (istDesktop) istDesktop.textContent = label;
+          if (istMobile) istMobile.textContent = label;
+        } catch {
+          // Graceful fallback if Intl timeZone is unavailable
+        }
+      };
+      updateISTClock();
+      setInterval(updateISTClock, 15000);
+
+      // 2. Mobile Navigation Drawer
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const toggleMobileMenu = (forceClose = false) => {
+        const isOpen = forceClose ? true : !mobileNav.classList.contains('hidden');
+        mobileNav.classList.toggle('hidden', isOpen);
+        iconOpen.classList.toggle('hidden', !isOpen);
+        iconClose.classList.toggle('hidden', isOpen);
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      };
+
+      mobileBtn?.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // 3. Schedule Filter Tabs
+      const tabs = document.querySelectorAll('.schedule-tab');
+      const rows = document.querySelectorAll('.schedule-row');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.filter;
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-volt', active);
+            t.classList.toggle('text-obsidian', active);
+            t.classList.toggle('font-bold', active);
+            t.classList.toggle('text-steel', !active);
+          });
+
+          rows.forEach(row => {
+            const show = filter === 'all' || row.dataset.period === filter;
+            row.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // 4. Monthly / Annual Billing Toggle
+      const btnMonthly = document.getElementById('btn-monthly');
+      const btnAnnual = document.getElementById('btn-annual');
+      const priceEls = document.querySelectorAll('.pricing-price');
+      const noteEls = document.querySelectorAll('.billing-note');
+
+      const setBilling = (mode) => {
+        const isAnnual = mode === 'annual';
+        btnAnnual.setAttribute('aria-pressed', String(isAnnual));
+        btnMonthly.setAttribute('aria-pressed', String(!isAnnual));
+
+        btnAnnual.classList.toggle('bg-volt', isAnnual);
+        btnAnnual.classList.toggle('text-obsidian', isAnnual);
+        btnAnnual.classList.toggle('font-bold', isAnnual);
+        btnAnnual.classList.toggle('text-steel', !isAnnual);
+
+        btnMonthly.classList.toggle('bg-volt', !isAnnual);
+        btnMonthly.classList.toggle('text-obsidian', !isAnnual);
+        btnMonthly.classList.toggle('font-bold', !isAnnual);
+        btnMonthly.classList.toggle('text-steel', isAnnual);
+
+        priceEls.forEach(el => {
+          el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+        });
+        noteEls.forEach(el => {
+          el.textContent = isAnnual ? 'Billed annually (Save 18%)' : 'Billed monthly (Flexible)';
+        });
+      };
+
+      btnMonthly?.addEventListener('click', () => setBilling('monthly'));
+      btnAnnual?.addEventListener('click', () => setBilling('annual'));
+
+      // 5. Copy Coordinates Button (iFrame-safe execCommand fallback)
+      const copyBtn = document.getElementById('copy-coords-btn');
+      const copyLabel = document.getElementById('copy-coords-label');
+      copyBtn?.addEventListener('click', () => {
+        const coords = '28.7041° N, 77.4326° E';
+        const textarea = document.createElement('textarea');
+        textarea.value = coords;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => { copyLabel.textContent = 'Copy Coordinates'; }, 2000);
+        } catch {
+          copyLabel.textContent = coords;
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      });
+
+      // 6. Native <dialog> Modal with Light-Dismiss & Form Submission
+      const modal = document.getElementById('club-modal');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const doneBtn = document.getElementById('done-modal-btn');
+      const form = document.getElementById('trial-form');
+      const confirmation = document.getElementById('pass-confirmation');
+      const interestSelect = document.getElementById('interest');
+      const sessionSelect = document.getElementById('session-pref');
+      const modalTitle = document.getElementById('modal-title');
+
+      const openModal = (interestValue, sessionValue) => {
+        form.classList.remove('hidden');
+        confirmation.classList.add('hidden');
+
+        if (interestValue) {
+          const exists = Array.from(interestSelect.options).some(opt => opt.value === interestValue);
+          if (!exists) {
+            const opt = new Option(interestValue, interestValue, true, true);
+            interestSelect.add(opt);
+          }
+          interestSelect.value = interestValue;
+          modalTitle.textContent = interestValue.includes('Trial')
+            ? 'Claim Your 3-Day Trial Pass'
+            : interestValue.includes('Session')
+              ? 'Reserve Your Training Spot'
+              : 'Membership Inquiry';
+        }
+
+        if (sessionValue) {
+          sessionSelect.value = sessionValue;
+        }
+
+        modal.showModal();
+      };
+
+      document.querySelectorAll('[data-open-modal]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          openModal(trigger.dataset.openModal, trigger.dataset.session);
+        });
+      });
+
+      closeBtn?.addEventListener('click', () => modal.close());
+      doneBtn?.addEventListener('click', () => modal.close());
+
+      // Light-dismiss on backdrop click
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+
+      // Form validation & instant digital pass generation
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const name = document.getElementById('full-name').value.trim();
+        const code = `FD-NCR-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        document.getElementById('pass-code').textContent = code;
+        document.getElementById('confirm-name').textContent = name;
+        document.getElementById('confirm-interest').textContent = interestSelect.value;
+        document.getElementById('confirm-session').textContent = sessionSelect.value;
+
+        form.classList.add('hidden');
+        confirmation.classList.remove('hidden');
+      });
+
+      // 7. Subtle Scroll Reveals (Respecting prefers-reduced-motion)
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('.reveal');
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+      }
+
+      // Update footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

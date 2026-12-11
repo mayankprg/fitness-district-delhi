@@ -8,7 +8,7 @@
   <title>Fitness District — Client Website Concepts | Raj Nagar Extension, Ghaziabad</title>
   <meta
     name="description"
-    content="Interactive concept showcase comparing four website directions for Fitness District, a 5,000 sq. ft. 24/7 strength and recovery club in Raj Nagar Extension, Ghaziabad."
+    content="Interactive concept showcase comparing five website directions for Fitness District, a 5,000 sq. ft. 24/7 strength and recovery club in Raj Nagar Extension, Ghaziabad."
   />
   <link
     rel="icon"
@@ -451,11 +451,12 @@
           aria-label="Website Concept View"
           data-tablist
         >
-          <button class="ctrl-btn" id="tab-all" type="button" role="tab" aria-selected="true" tabindex="0" focusgroupstart data-view="all">All 4 Websites</button>
+          <button class="ctrl-btn" id="tab-all" type="button" role="tab" aria-selected="true" tabindex="0" focusgroupstart data-view="all">All 5 Websites</button>
           <button class="ctrl-btn" id="tab-brutalist" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="brutalist">01 Brutalist Iron</button>
           <button class="ctrl-btn" id="tab-daylight" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="daylight">02 Daylight Sanctuary</button>
           <button class="ctrl-btn" id="tab-kinetic" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="kinetic">03 Midnight Kinetic</button>
           <button class="ctrl-btn" id="tab-midnight" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="midnight">04 Midnight Pass</button>
+          <button class="ctrl-btn" id="tab-performance" type="button" role="tab" aria-selected="false" tabindex="-1" data-view="performance">05 Performance Lab</button>
         </div>
 
         <div class="pill-group viewport-group" role="group" aria-label="Preview viewport size" hidden data-viewport-group>
@@ -534,6 +535,20 @@
           </div>
           <iframe class="concept-frame" src="concepts/midnight.html" title="Concept 04: Midnight 3D Pass"></iframe>
         </article>
+
+        <article class="concept-card">
+          <div class="concept-head">
+            <div class="concept-meta">
+              <span class="concept-tag">CONCEPT 05 &middot; OBSIDIAN &amp; VOLT</span>
+              <h2 class="concept-name">Flagship Performance Lab</h2>
+            </div>
+            <div class="concept-actions">
+              <button class="mini-btn" type="button" data-focus="performance" aria-label="Expand Concept 05 Flagship Performance Lab">Expand</button>
+              <a class="mini-btn" href="concepts/fitness_district_flagship_performance_club.html" target="_blank" rel="noopener" aria-label="Open Concept 05 Flagship Performance Lab in a new tab">&#8599;</a>
+            </div>
+          </div>
+          <iframe class="concept-frame" src="concepts/fitness_district_flagship_performance_club.html" title="Concept 05: Flagship Performance Lab"></iframe>
+        </article>
       </section>
 
       <!-- SINGLE EXPANDED VIEW -->
@@ -557,6 +572,7 @@
       daylight: "concepts/daylight.html",
       kinetic: "concepts/kinetic.html",
       midnight: "concepts/midnight.html",
+      performance: "concepts/fitness_district_flagship_performance_club.html",
     };
 
     const tablist = document.querySelector("[data-tablist]");
